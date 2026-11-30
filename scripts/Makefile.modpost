@@ -228,17 +228,3 @@ existing-targets := $(wildcard $(sort $(targets)))
 -include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
 
 .PHONY: $(PHONY)
-
-# --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
-include include/config/auto.conf
-include $(srctree)/scripts/Kbuild.include
-
-MODPOST = scripts/mod/modpost
-
-ifeq ($(wildcard Module.symvers),)
-missing-input := Module.symvers
-else
-modpost-args += -i Module.symvers
-modpost-deps += Module.symvers
-endif
-

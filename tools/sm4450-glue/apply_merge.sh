@@ -18,6 +18,13 @@ REF=kernel.lnx.6.12.r70-rel
 cd "$K" || exit 1
 git checkout -- . || exit 1
 python3 "$HOME/fix_kbuild.py" --apply
+# git checkout above restored the tracked tree, wiping the hand-patched
+# build glue.  fix_submake.py puts both fixes back (idempotent):
+#   * drops the stale CLO tail from scripts/Makefile.modpost that makes
+#     modpost read Module.symvers twice ("exported twice" on every symbol)
+#   * anchors a relative M= to $(srctree) in __sub-make, without which
+#     `M=../sky-modules/xiaomi` cannot resolve from $(abs_objtree)
+python3 "$HOME/fix_submake.py" --apply
 
 python3 - <<'EOF'
 p = "scripts/Makefile.lib"

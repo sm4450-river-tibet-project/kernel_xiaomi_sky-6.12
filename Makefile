@@ -240,7 +240,8 @@ $(filter-out $(this-makefile), $(MAKECMDGOALS)) __all: __sub-make
 # Invoke a second make in the output directory, passing relevant variables
 __sub-make:
 	$(Q)$(MAKE) $(no-print-directory) -C $(abs_objtree) \
-	-f $(abs_srctree)/Makefile $(MAKECMDGOALS)
+	-f $(abs_srctree)/Makefile $(MAKECMDGOALS) \
+	$(if $(KBUILD_EXTMOD),KBUILD_EXTMOD=$(abspath $(KBUILD_EXTMOD)))
 
 else # need-sub-make
 
