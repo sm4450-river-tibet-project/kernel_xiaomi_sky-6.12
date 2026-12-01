@@ -94,6 +94,45 @@ def fix_submake():
           % ("" if APPLY else " [dry run]"))
 
 
+# Mainline's of_platform.h includes only mod_devicetable.h -- it declares the
+# of_platform_*() functions and forward-declares struct of_device_id, but the
+# of_device_is_compatible()/of_property_read_*()/of_match_node() prototypes live
+# in of.h.  In-tree drivers that call those include <linux/of.h> themselves.
+# CLO's out-of-tree module tree (sky-modules/qcom/opensource/*) does not: 25+
+# files across camera, video, graphics, audio, display and mmrm include only
+# of_platform.h, so they build on CLO's tree (whose of_platform.h does pull in
+# of.h) and fail here with
+#     error: call to undeclared function 'of_device_is_compatible'
+#     ISO C99 and later do not support implicit function declarations
+# Fixing it once in the header covers every module instead of patching each
+# driver.  There is no include cycle: neither property.h nor mod_devicetable.h
+# includes of.h.
+OF_PLATFORM_REL = "include/linux/of_platform.h"
+OF_PLATFORM_ANCHOR = "#include <linux/mod_devicetable.h>\n"
+OF_PLATFORM_ADD = "#include <linux/of.h>\n"
+
+
+def fix_of_platform():
+    rel = OF_PLATFORM_REL
+    try:
+        t = read(rel)
+    except OSError:
+        print("of_platform.h: missing, left alone")
+        return
+    if OF_PLATFORM_ADD in t:
+        print("of_platform.h: already includes linux/of.h")
+        return
+    n = t.count(OF_PLATFORM_ANCHOR)
+    if n != 1:
+        print("of_platform.h: anchor matched %d times, left alone" % n)
+        return
+    write(rel, t.replace(OF_PLATFORM_ANCHOR,
+                         OF_PLATFORM_ANCHOR + OF_PLATFORM_ADD, 1))
+    print("of_platform.h: now includes linux/of.h (fixes of_* in CLO modules)%s"
+          % ("" if APPLY else " [dry run]"))
+
+
 if __name__ == "__main__":
     fix_modpost()
     fix_submake()
+    fix_of_platform()
