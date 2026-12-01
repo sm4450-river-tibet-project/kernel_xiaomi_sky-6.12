@@ -26,6 +26,20 @@ python3 "$HOME/fix_kbuild.py" --apply
 #     `M=../sky-modules/xiaomi` cannot resolve from $(abs_objtree)
 python3 "$HOME/fix_submake.py" --apply
 
+# external/chromium-webview/prebuilt/*/webview.apk are Git LFS objects, and the
+# manifest syncs each prebuilt/<arch> as its own repo.  A plain `repo sync`
+# leaves the 134-byte LFS pointer in place, which soong then feeds to aapt2:
+#     error: failed opening zip: Invalid file.
+#     java.util.zip.ZipException: zip END header not found
+# Only arm64 matters -- sky sets TARGET_SUPPORTS_32_BIT_APPS := false, and
+# Android.bp's arm/x86 entries are simply not selected.  Pull if still a pointer.
+WV=$HOME/los/external/chromium-webview/prebuilt/arm64/webview.apk
+if [ -f "$WV" ] && [ "$(stat -c%s "$WV")" -lt 10000 ]; then
+    echo "webview.apk is an LFS pointer ($(stat -c%s "$WV") bytes) -- pulling"
+    ( cd "$(dirname "$WV")" && git lfs pull ) || echo "WARNING: git lfs pull failed"
+    echo "webview.apk now $(stat -c%s "$WV") bytes"
+fi
+
 python3 - <<'EOF'
 p = "scripts/Makefile.lib"
 t = open(p).read()
