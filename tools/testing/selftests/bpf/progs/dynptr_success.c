@@ -8,7 +8,7 @@
 #include <bpf/bpf_tracing.h>
 #include "bpf_misc.h"
 #include "bpf_kfuncs.h"
-#include "errno.h"
+#include <linux/errno.h>
 
 char _license[] SEC("license") = "GPL";
 

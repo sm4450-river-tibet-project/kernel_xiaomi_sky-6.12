@@ -13,7 +13,7 @@
 #include "vgic.h"
 #include "gic.h"
 #include "gic_v3.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 static u64 its_read_u64(unsigned long offset)
 {

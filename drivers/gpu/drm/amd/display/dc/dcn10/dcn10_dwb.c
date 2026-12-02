@@ -24,7 +24,7 @@
  */
 
 #include "reg_helper.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dwb.h"
 #include "dcn10_dwb.h"
 

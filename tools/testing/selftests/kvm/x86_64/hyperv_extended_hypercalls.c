@@ -9,8 +9,8 @@
  * Author: Vipin Sharma <vipinsh@google.com>
  */
 #include "kvm_util.h"
-#include "processor.h"
-#include "hyperv.h"
+#include <linux/processor.h>
+#include <linux/hyperv.h>
 
 /* Any value is fine */
 #define EXT_CAPABILITIES 0xbull

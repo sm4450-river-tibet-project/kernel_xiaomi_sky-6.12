@@ -50,7 +50,7 @@
 
 #include "dm_helpers.h"
 #include "link_enc_cfg.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dsc.h"
 #include "dccg.h"
 #include "clk_mgr.h"

@@ -25,7 +25,7 @@
 
 #include "reg_helper.h"
 #include "fixed31_32.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "basics/conversion.h"
 #include "dwb.h"
 #include "dcn30_dwb.h"

@@ -39,7 +39,7 @@
 #include "atomisp_compat.h"
 
 #include "gp_device.h"
-#include "irq.h"
+#include <linux/irq.h>
 #include <linux/vmalloc.h>
 
 #define V4L2_EVENT_FRAME_END          5

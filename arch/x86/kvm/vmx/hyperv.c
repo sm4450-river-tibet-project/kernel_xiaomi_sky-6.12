@@ -10,7 +10,7 @@
 #include "nested.h"
 #include "vmcs.h"
 #include "vmx.h"
-#include "trace.h"
+#include <linux/trace.h>
 
 #define CC KVM_NESTED_VMENTER_CONSISTENCY_CHECK
 

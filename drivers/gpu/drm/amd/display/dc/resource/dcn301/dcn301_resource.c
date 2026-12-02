@@ -29,7 +29,7 @@
 
 #include "dcn301/dcn301_init.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dcn30/dcn30_resource.h"
 #include "dcn301_resource.h"

@@ -24,7 +24,7 @@
 #include <linux/virtio-iommu.h>
 #include <uapi/linux/virtio_iommu.h>
 
-#include "drivers/iommu/dma-iommu.h"
+#include "dma-iommu.h"
 
 #define MSI_IOVA_BASE			0x8000000
 #define MSI_IOVA_LENGTH			0x100000

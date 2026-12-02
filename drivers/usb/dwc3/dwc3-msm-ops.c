@@ -17,9 +17,9 @@
 #include <linux/device.h>
 #include <linux/workqueue.h>
 #include <linux/power_supply.h>
-#include "drivers/usb/dwc3/core.h"
+#include "core.h"
 #include "debug-ipc.h"
-#include "drivers/usb/dwc3/gadget.h"
+#include "gadget.h"
 
 /* USB2 phy configuration quirk control bit */
 #define USB2PHYCFG_SUSPHY	BIT(0)

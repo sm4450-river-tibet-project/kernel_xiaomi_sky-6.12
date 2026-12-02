@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #include <signal.h>
 #include <string.h>

@@ -18,7 +18,7 @@
 #include "cpuid.h"
 #include "lapic.h"
 #include "nested.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 
 /*
  * Perf's "BASE" is wildly misleading, architectural PMUs use bits 31:16 of ECX

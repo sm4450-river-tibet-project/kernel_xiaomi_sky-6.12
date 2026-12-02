@@ -13,7 +13,7 @@
 #include "test_util.h"
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 /*
  * Assert that architectural dependency rules are satisfied, e.g. that AVX is

@@ -6,8 +6,8 @@
  */
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
-#include "hyperv.h"
+#include <linux/processor.h>
+#include <linux/hyperv.h>
 
 struct ms_hyperv_tsc_page {
 	volatile u32 tsc_sequence;

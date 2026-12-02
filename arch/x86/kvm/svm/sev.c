@@ -33,7 +33,7 @@
 #include "svm.h"
 #include "svm_ops.h"
 #include "cpuid.h"
-#include "trace.h"
+#include <linux/trace.h>
 
 #define GHCB_VERSION_MAX	2ULL
 #define GHCB_VERSION_DEFAULT	2ULL

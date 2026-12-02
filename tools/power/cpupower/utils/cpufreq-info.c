@@ -13,7 +13,7 @@
 
 #include <getopt.h>
 
-#include "cpufreq.h"
+#include <linux/cpufreq.h>
 #include "helpers/sysfs.h"
 #include "helpers/helpers.h"
 #include "helpers/bitmask.h"

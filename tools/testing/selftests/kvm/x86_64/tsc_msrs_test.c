@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define UNITY                  (1ull << 30)
 #define HOST_ADJUST            (UNITY * 64)

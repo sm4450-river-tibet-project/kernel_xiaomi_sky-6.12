@@ -13,7 +13,7 @@
 #include <asm/kvm.h>
 #include <kvm_util.h>
 
-#include "processor.h"
+#include <linux/processor.h>
 
 #define FW_REG_ULIMIT_VAL(max_feat_bit) (GENMASK(max_feat_bit, 0))
 

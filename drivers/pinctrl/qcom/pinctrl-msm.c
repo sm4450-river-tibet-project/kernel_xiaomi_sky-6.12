@@ -32,9 +32,9 @@
 #include <linux/notifier.h>
 #include <linux/syscore_ops.h>
 
-#include "drivers/pinctrl/core.h"
-#include "drivers/pinctrl/pinconf.h"
-#include "drivers/pinctrl/pinctrl-utils.h"
+#include "../core.h"
+#include "../pinconf.h"
+#include "../pinctrl-utils.h"
 
 #include "pinctrl-msm.h"
 

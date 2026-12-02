@@ -22,7 +22,7 @@
  * Authors: AMD
  *
  */
-#include "resource.h"
+#include <linux/resource.h>
 #include "dce_i2c.h"
 #include "dce_i2c_hw.h"
 #include "reg_helper.h"

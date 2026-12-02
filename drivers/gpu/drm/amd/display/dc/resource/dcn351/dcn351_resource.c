@@ -8,7 +8,7 @@
 #include "dcn31/dcn31_init.h"
 #include "dcn351/dcn351_init.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dcn351_resource.h"
 

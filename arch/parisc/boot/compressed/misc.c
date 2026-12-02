@@ -8,7 +8,7 @@
 #include <linux/elf.h>
 #include <linux/unaligned.h>
 #include <asm/page.h>
-#include "sizes.h"
+#include <linux/sizes.h>
 
 /*
  * gzip declarations

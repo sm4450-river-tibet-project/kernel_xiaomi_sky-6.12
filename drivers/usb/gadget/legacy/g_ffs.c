@@ -24,7 +24,7 @@
 #  include "u_gether.h"
 #  ifdef USB_ETH_RNDIS
 #    include "u_rndis.h"
-#    include "rndis.h"
+#    include <linux/rndis.h>
 #  endif
 #  include "u_ether.h"
 

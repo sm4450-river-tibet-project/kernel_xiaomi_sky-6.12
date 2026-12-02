@@ -14,7 +14,7 @@
 #include <linux/psci.h>
 #include <stdint.h>
 
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 
 enum smccc_conduit {

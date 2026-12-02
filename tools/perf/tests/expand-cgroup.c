@@ -2,7 +2,7 @@
 #include "tests.h"
 #include "debug.h"
 #include "evlist.h"
-#include "cgroup.h"
+#include <linux/cgroup.h>
 #include "rblist.h"
 #include "metricgroup.h"
 #include "parse-events.h"

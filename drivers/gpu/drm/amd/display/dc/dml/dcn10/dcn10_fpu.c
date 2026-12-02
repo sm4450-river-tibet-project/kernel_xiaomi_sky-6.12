@@ -27,7 +27,7 @@
 #include "dcn10/dcn10_resource.h"
 
 #include "dcn10_fpu.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "amdgpu_dm/dc_fpu.h"
 
 /**

@@ -17,7 +17,7 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define MSR_PLATFORM_INFO_MAX_TURBO_RATIO 0xff00
 

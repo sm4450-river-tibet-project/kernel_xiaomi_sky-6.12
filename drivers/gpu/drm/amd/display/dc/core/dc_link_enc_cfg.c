@@ -23,7 +23,7 @@
  */
 
 #include "link_enc_cfg.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "link.h"
 
 #define DC_LOGGER dc->ctx->logger

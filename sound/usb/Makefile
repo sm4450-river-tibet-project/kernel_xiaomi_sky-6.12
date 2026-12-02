@@ -40,6 +40,6 @@ obj-$(CONFIG_SND_USB_LINE6)	+= line6/
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_SND_USB_AUDIO_QMI) += snd-usb-audio-qmi.o
 snd-usb-audio-qmi-objs += usb_audio_qmi_svc.o usb_audio_qmi_v01.o
 
+obj-$(CONFIG_SND_USB_AUDIO_QMI) += snd-usb-audio-qmi.o

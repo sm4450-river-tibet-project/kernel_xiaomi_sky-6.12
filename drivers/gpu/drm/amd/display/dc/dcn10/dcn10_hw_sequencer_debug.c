@@ -25,7 +25,7 @@
 
 #include "dm_services.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "custom_float.h"
 #include "dcn10/dcn10_hwseq.h"
 #include "dce110/dce110_hwseq.h"

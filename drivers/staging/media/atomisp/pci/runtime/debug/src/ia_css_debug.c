@@ -55,7 +55,7 @@
 
 #include "input_formatter.h"
 #include "dma.h"
-#include "irq.h"
+#include <linux/irq.h>
 #include "gp_device.h"
 #include "sp.h"
 #include "isp.h"

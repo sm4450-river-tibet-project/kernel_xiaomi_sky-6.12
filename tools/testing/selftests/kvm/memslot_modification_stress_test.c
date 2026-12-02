@@ -19,7 +19,7 @@
 #include <linux/userfaultfd.h>
 
 #include "memstress.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 #include "guest_modes.h"
 

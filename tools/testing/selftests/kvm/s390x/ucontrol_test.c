@@ -10,7 +10,7 @@
 #include "debug_print.h"
 #include "kselftest_harness.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "sie.h"
 
 #include <linux/capability.h>

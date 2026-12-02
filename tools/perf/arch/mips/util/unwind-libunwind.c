@@ -2,7 +2,7 @@
 
 #include <errno.h>
 #include <libunwind.h>
-#include "perf_regs.h"
+#include <linux/perf_regs.h>
 #include "../../util/unwind.h"
 #include "util/debug.h"
 

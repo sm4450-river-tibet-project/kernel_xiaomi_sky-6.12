@@ -22,7 +22,7 @@
  * Authors: AMD
  *
  */
-#include "resource.h"
+#include <linux/resource.h>
 #include "clk_mgr.h"
 #include "reg_helper.h"
 #include "dcn_calc_math.h"

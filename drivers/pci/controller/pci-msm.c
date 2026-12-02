@@ -57,7 +57,7 @@
 #include <soc/qcom/pcie-pdc.h>
 #endif /* CONFIG_QCOM_PCIE_PDC */
 
-#include "drivers/pci/pci.h"
+#include "../pci.h"
 
 #define PCIE_VENDOR_ID_QCOM (0x17cb)
 

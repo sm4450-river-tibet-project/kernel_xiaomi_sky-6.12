@@ -9,7 +9,7 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "svm_util.h"
 
 static void l2_guest_code(struct svm_test_data *svm)

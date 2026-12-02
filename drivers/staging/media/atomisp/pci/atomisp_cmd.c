@@ -54,7 +54,7 @@
 #include "sh_css_sp.h"
 #include "gp_device.h"
 #include "device_access.h"
-#include "irq.h"
+#include <linux/irq.h>
 
 #include "ia_css_types.h"
 #include "ia_css_stream.h"

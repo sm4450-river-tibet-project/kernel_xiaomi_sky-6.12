@@ -17,7 +17,7 @@
 #include "x86.h"
 #include "cpuid.h"
 #include "lapic.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "svm.h"
 
 enum pmu_type {

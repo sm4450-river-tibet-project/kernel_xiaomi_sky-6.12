@@ -8,7 +8,7 @@
 #include <linux/kernel.h>
 
 #include "kvm_util.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 
 const uint64_t intel_pmu_arch_events[] = {
 	INTEL_ARCH_CPU_CYCLES,

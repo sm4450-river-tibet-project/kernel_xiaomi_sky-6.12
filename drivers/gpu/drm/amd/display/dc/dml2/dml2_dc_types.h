@@ -34,7 +34,7 @@
 #ifndef __DML2_DC_TYPES_H__
 #define __DML2_DC_TYPES_H__
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "core_types.h"
 #include "dsc.h"
 #include "clk_mgr.h"

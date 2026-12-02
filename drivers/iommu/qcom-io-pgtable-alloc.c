@@ -10,7 +10,7 @@
 #include <linux/firmware/qcom/qcom_scm.h>
 
 #include <soc/qcom/secure_buffer.h>
-#include "drivers/iommu/iommu-pages.h"
+#include "iommu-pages.h"
 
 struct io_pgtable_pool {
 	u32 vmid;

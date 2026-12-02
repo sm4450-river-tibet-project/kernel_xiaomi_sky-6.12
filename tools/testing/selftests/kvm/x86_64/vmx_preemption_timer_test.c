@@ -18,7 +18,7 @@
 #include "test_util.h"
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "vmx.h"
 
 #define PREEMPTION_TIMER_VALUE			100000000ull

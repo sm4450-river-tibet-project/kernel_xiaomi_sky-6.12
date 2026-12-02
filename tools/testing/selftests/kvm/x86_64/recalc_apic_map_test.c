@@ -7,7 +7,7 @@
 #include <pthread.h>
 #include <time.h>
 
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 #include "kvm_util.h"
 #include "apic.h"

@@ -17,7 +17,7 @@
 #include <linux/slab.h>
 #include <linux/vmalloc.h>
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include <math_support.h>
 #include "platform_support.h"

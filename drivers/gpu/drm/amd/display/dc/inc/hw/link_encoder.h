@@ -31,7 +31,7 @@
 #define LINK_ENCODER_H_
 
 #include "grph_object_defs.h"
-#include "signal_types.h"
+#include <linux/signal_types.h>
 #include "dc_types.h"
 
 struct dc_context;

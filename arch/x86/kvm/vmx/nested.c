@@ -12,10 +12,10 @@
 #include "hyperv.h"
 #include "mmu.h"
 #include "nested.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "posted_intr.h"
 #include "sgx.h"
-#include "trace.h"
+#include <linux/trace.h>
 #include "vmx.h"
 #include "smm.h"
 

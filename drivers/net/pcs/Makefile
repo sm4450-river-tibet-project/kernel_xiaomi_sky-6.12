@@ -12,8 +12,6 @@ obj-$(CONFIG_PCS_RZN1_MIIC)	+= pcs-rzn1-miic.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_PCS_XPCS) += pcs-xpcs.o
-pcs-xpcs-objs += pcs-xpcs-plat.o pcs-xpcs-nxp.o pcs-xpcs-wx.o pcs-xpcs.o
 
 obj-$(CONFIG_PCS_QCOM) += pcs-xpcs-qcom.o
 

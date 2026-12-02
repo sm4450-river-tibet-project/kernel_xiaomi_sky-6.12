@@ -33,7 +33,7 @@
  * only thing needed from here is MEMORY_TYPE_MULTIPLIER_CZ, which is also
  * used in resource, perhaps this should be defined somewhere more common.
  */
-#include "resource.h"
+#include <linux/resource.h>
 
 
 /* Starting DID for each range */

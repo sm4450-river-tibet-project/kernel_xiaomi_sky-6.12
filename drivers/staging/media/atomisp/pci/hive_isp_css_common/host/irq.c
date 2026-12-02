@@ -14,7 +14,7 @@
  */
 
 #include "assert_support.h"
-#include "irq.h"
+#include <linux/irq.h>
 
 #ifndef __INLINE_GP_DEVICE__
 #define __INLINE_GP_DEVICE__

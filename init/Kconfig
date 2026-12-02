@@ -2129,3 +2129,6 @@ config MSM_SYSSTATS_STUB_NONEXPORTED_SYMBOLS
           unreclaimable field either 0, or make it only include the KGSL memory.
           If unsure, say N.
 
+# CLO's WALT scheduler lives in kernel/sched/walt/ and is normally
+# pulled in via Kconfig.msm, which this ACK base never sources.
+source "$(KCONFIG_EXT_PREFIX)kernel/sched/walt/Kconfig"

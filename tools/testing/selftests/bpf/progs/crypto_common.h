@@ -4,7 +4,7 @@
 #ifndef _CRYPTO_COMMON_H
 #define _CRYPTO_COMMON_H
 
-#include "errno.h"
+#include <linux/errno.h>
 #include <stdbool.h>
 
 struct bpf_crypto_ctx *bpf_crypto_ctx_create(const struct bpf_crypto_params *params,

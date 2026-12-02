@@ -37,7 +37,7 @@
 
 #include "../soc/qcom/slatecom.h"
 #include "qcom_glink_native.h"
-#include "drivers/rpmsg/rpmsg_internal.h"
+#include "rpmsg_internal.h"
 
 #define GLINK_LOG_PAGE_CNT	32
 #define GLINK_INFO(ctxt, x, ...)					       \

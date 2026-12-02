@@ -28,7 +28,7 @@
 
 
 #include "stream_encoder.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dce120_resource.h"
 

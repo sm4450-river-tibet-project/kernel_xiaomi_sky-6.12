@@ -13,7 +13,7 @@
  * more details.
  */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "type_support.h"
 #include "queue_access.h"

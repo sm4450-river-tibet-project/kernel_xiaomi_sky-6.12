@@ -26,7 +26,7 @@
 #include <linux/soc/qcom/slatecom_interface.h>
 #include <linux/suspend.h>
 #include "qcom_common.h"
-#include "drivers/remoteproc/remoteproc_internal.h"
+#include "remoteproc_internal.h"
 
 
 #define SECURE_APP		"slateapp"

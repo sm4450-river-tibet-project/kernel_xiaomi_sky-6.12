@@ -16,7 +16,7 @@
  */
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
-#include "irq.h"
+#include <linux/irq.h>
 #include "ioapic.h"
 #include "mmu.h"
 #include "mmu_internal.h"
@@ -57,7 +57,7 @@
 #include <asm/spec-ctrl.h>
 #include <asm/vmx.h>
 
-#include "trace.h"
+#include <linux/trace.h>
 
 static bool nx_hugepage_mitigation_hard_disabled;
 

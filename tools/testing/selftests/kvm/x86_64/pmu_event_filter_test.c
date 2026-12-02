@@ -10,8 +10,8 @@
  * virtual PMU events.
  */
 #include "kvm_util.h"
-#include "pmu.h"
-#include "processor.h"
+#include <linux/pmu.h>
+#include <linux/processor.h>
 #include "test_util.h"
 
 #define NUM_BRANCHES 42

@@ -32,7 +32,7 @@
 #include "core_types.h"
 #include "../basics/conversion.h"
 #include "cursor_reg_cache.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "clk_mgr.h"
 #include "dc_state_priv.h"
 #include "dc_plane_priv.h"

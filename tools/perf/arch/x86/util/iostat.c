@@ -26,7 +26,7 @@
 #include "util/debug.h"
 #include "util/iostat.h"
 #include "util/counts.h"
-#include "path.h"
+#include <linux/path.h>
 
 #ifndef MAX_PATH
 #define MAX_PATH 1024

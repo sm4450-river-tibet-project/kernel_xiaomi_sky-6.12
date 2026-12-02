@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
-#include "math.h"
+#include <linux/math.h>
 #include "parse-events.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include "tests.h"
 #include <errno.h>
@@ -16,7 +16,7 @@
 #include "util/hashmap.h"
 #include "util/parse-events.h"
 #include "metricgroup.h"
-#include "stat.h"
+#include <linux/stat.h>
 
 struct perf_pmu_test_event {
 	/* used for matching against events from generated pmu-events.c */

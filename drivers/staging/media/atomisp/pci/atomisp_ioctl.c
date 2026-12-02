@@ -36,7 +36,7 @@
 
 #include "gp_device.h"
 #include "device_access.h"
-#include "irq.h"
+#include <linux/irq.h>
 
 static const char *DRIVER = "atomisp";	/* max size 15 */
 static const char *CARD = "ATOM ISP";	/* max size 31 */

@@ -7,7 +7,7 @@
 #include <linux/scatterlist.h>
 #include <crypto/aead.h>
 #include <soc/qcom/qcom_hibernation.h>
-#include <../../kernel/power/power.h>
+#include <linux/../../kernel/power/power.h>
 #include <linux/qseecom_kernel.h>
 #include <trace/hooks/bl_hib.h>
 #include <linux/reboot.h>

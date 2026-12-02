@@ -26,7 +26,7 @@
 #include <sys/wait.h>
 #include "kvm_util.h"
 #include "test_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 static struct kvm_reg_list *reg_list;
 static __u64 *blessed_reg, blessed_n;

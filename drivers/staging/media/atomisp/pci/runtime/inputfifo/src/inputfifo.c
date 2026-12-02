@@ -24,7 +24,7 @@
 #define __INLINE_ISP__
 #include "isp.h"
 #define __INLINE_IRQ__
-#include "irq.h"
+#include <linux/irq.h>
 #define __INLINE_FIFO_MONITOR__
 #include "fifo_monitor.h"
 

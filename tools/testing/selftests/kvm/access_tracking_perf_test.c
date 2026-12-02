@@ -46,7 +46,7 @@
 #include "test_util.h"
 #include "memstress.h"
 #include "guest_modes.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 /* Global variable used to synchronize all of the vCPU threads. */
 static int iteration;

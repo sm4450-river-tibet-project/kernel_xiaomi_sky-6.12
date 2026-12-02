@@ -243,7 +243,6 @@ ccflags-$(CONFIG_HWMON_DEBUG_CHIP) := -DDEBUG
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_HWMON) += hwmon.o
 
 obj-$(CONFIG_SENSORS_QTI_AMOLED_ECM) += qti_amoled_ecm.o
 

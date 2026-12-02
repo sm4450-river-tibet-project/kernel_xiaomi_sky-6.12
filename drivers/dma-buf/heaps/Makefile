@@ -5,7 +5,6 @@ obj-$(CONFIG_DMABUF_HEAPS_CMA)		+= cma_heap.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_QCOM_DMABUF_HEAPS) += qcom_dma_heaps.o
 qcom_dma_heaps-objs += qcom_dma_heap.o qcom_dt_parser.o qcom_sg_ops.o
 qcom_dma_heaps-$(CONFIG_QCOM_DMABUF_HEAPS_SYSTEM) += qcom_system_heap.o qcom_dynamic_page_pool.o
 qcom_dma_heaps-$(CONFIG_QCOM_DMABUF_HEAPS_SYSTEM_SECURE) += qcom_secure_system_heap.o qcom_dynamic_page_pool.o qcom_dma_heap_secure_utils.o
@@ -17,3 +16,4 @@ qcom_dma_heaps-$(CONFIG_QCOM_DMABUF_HEAPS_SYSTEM_MOVABLE) += qcom_system_movable
 
 obj-$(CONFIG_QCOM_DMABUF_HEAPS_DEFERRED_FREE) += deferred-free-helper.o
 
+obj-$(CONFIG_QCOM_DMABUF_HEAPS) += qcom_dma_heaps.o

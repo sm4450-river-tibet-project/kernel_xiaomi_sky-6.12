@@ -10,8 +10,8 @@
 #include <inttypes.h>
 
 #include "kvm_util.h"
-#include "processor.h"
-#include "hyperv.h"
+#include <linux/processor.h>
+#include <linux/hyperv.h>
 #include "test_util.h"
 #include "vmx.h"
 

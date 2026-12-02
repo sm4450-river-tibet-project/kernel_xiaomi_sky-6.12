@@ -12,7 +12,7 @@
 #include "test_util.h"
 #include "kvm_util.h"
 #include "memstress.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "vmx.h"
 
 void memstress_l2_guest_code(uint64_t vcpu_id)

@@ -21,7 +21,7 @@
 #else
 # include "crush_compat.h"
 # include "crush.h"
-# include "hash.h"
+# include <linux/hash.h>
 # include "mapper.h"
 #endif
 #include "crush_ln_table.h"

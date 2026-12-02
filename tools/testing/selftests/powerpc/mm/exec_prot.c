@@ -16,7 +16,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 
-#include "pkeys.h"
+#include <linux/pkeys.h>
 
 
 #define PPC_INST_NOP	0x60000000

@@ -31,7 +31,7 @@
 
 #include "dcn21/dcn21_init.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dcn20/dcn20_resource.h"
 #include "dcn21/dcn21_resource.h"

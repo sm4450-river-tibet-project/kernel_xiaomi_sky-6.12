@@ -24,7 +24,7 @@
 #include <linux/namei.h>
 #include <linux/init.h>
 #include <linux/string.h>
-#include <linux/security.h>
+#include "security.h"
 #include <linux/major.h>
 #include <linux/seq_file.h>
 #include <linux/percpu.h>
@@ -39,7 +39,6 @@
 #include "flask.h"
 #include "avc.h"
 #include "avc_ss.h"
-#include "security.h"
 #include "objsec.h"
 #include "conditional.h"
 #include "ima.h"

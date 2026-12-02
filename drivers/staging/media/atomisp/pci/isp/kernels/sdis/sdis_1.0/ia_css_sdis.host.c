@@ -13,7 +13,7 @@
  * more details.
  */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "assert_support.h"
 #include "ia_css_debug.h"

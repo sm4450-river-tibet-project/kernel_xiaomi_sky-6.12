@@ -25,7 +25,7 @@
  */
 
 #include "clk_mgr.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dcn321_fpu.h"
 #include "dcn32/dcn32_resource.h"
 #include "dcn321/dcn321_resource.h"

@@ -154,5 +154,4 @@ obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_ZSMALLOC) += zsmalloc.o
 

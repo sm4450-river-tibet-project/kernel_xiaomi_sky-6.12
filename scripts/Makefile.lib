@@ -514,6 +514,7 @@ define filechk_offsets
 	 echo "#endif"
 endef
 
+# --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 modkern_aflags = $(if $(part-of-module),				\
 			$(KBUILD_AFLAGS_MODULE) $(AFLAGS_MODULE),	\
 			$(KBUILD_AFLAGS_KERNEL) $(AFLAGS_KERNEL))

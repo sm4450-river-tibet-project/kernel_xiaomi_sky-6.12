@@ -25,7 +25,7 @@
 
 #include "dm_services.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "link_encoder.h"
 #include "stream_encoder.h"

@@ -10,7 +10,7 @@
 #include <linux/limits.h>
 #include <linux/log2.h>
 
-#include "cpu.h"
+#include <linux/cpu.h>
 #include "errors.h"
 #include "logger.h"
 #include "memory-alloc.h"

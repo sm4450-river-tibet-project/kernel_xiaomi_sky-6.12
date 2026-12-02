@@ -9,7 +9,7 @@
  */
 #include "arch_timer.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "timer_test.h"
 #include "ucall_common.h"
 

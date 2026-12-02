@@ -4,8 +4,8 @@
  */
 #include <x86intrin.h>
 
-#include "pmu.h"
-#include "processor.h"
+#include <linux/pmu.h>
+#include <linux/processor.h>
 
 /* Number of iterations of the loop for the guest measurement payload. */
 #define NUM_LOOPS			10

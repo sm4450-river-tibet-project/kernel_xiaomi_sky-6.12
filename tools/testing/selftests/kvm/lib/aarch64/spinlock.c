@@ -4,7 +4,7 @@
  */
 #include <stdint.h>
 
-#include "spinlock.h"
+#include <linux/spinlock.h>
 
 void spin_lock(struct spinlock *lock)
 {

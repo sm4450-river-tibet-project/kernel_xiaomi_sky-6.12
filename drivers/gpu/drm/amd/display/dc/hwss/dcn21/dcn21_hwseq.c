@@ -26,7 +26,7 @@
 #include "dm_services.h"
 #include "dm_helpers.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dce/dce_hwseq.h"
 #include "dce110/dce110_hwseq.h"
 #include "dcn21_hwseq.h"

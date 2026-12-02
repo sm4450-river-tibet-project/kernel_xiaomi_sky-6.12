@@ -13,7 +13,7 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 int main(int argc, char *argv[])
 {

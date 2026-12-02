@@ -10,7 +10,7 @@
 #include "rblist.h"
 #include "debug.h"
 #include "expr.h"
-#include "stat.h"
+#include <linux/stat.h>
 #include "pmus.h"
 
 struct value {

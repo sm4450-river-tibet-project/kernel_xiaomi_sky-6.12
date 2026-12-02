@@ -27,7 +27,7 @@
 
 #include "kvm_util.h"
 #include "numaif.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 #include "vmx.h"
 

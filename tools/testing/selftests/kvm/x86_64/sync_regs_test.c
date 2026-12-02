@@ -18,7 +18,7 @@
 #include "kvm_test_harness.h"
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define UCALL_PIO_PORT ((uint16_t)0x1000)
 

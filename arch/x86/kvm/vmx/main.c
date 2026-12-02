@@ -4,7 +4,7 @@
 #include "x86_ops.h"
 #include "vmx.h"
 #include "nested.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "posted_intr.h"
 
 #define VMX_REQUIRED_APICV_INHIBITS				\

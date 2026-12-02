@@ -13,7 +13,7 @@
  * more details.
  */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "ia_css_frame_public.h"
 #define IA_CSS_INCLUDE_CONFIGURATIONS

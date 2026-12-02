@@ -3,7 +3,7 @@
 #include "hist.h"
 #include "evsel.h"
 #include "hists.h"
-#include "sort.h"
+#include <linux/sort.h>
 #include "config.h"
 #include "time-utils.h"
 #include "../util.h"

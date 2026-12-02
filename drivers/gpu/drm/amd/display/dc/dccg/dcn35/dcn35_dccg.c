@@ -24,7 +24,7 @@
 
 #include "reg_helper.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dcn35_dccg.h"
 
 #define TO_DCN_DCCG(dccg)\

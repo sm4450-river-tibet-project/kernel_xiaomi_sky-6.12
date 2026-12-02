@@ -22,7 +22,7 @@
  * Authors: AMD
  *
  */
-#include "resource.h"
+#include <linux/resource.h>
 #include "clk_mgr.h"
 #include "dcn20/dcn20_resource.h"
 #include "dcn303/dcn303_resource.h"

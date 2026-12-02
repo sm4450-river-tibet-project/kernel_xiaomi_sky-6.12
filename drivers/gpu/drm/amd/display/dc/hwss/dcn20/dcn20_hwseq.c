@@ -28,7 +28,7 @@
 #include "basics/dc_common.h"
 #include "dm_helpers.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dcn20/dcn20_resource.h"
 #include "dcn20_hwseq.h"
 #include "dce/dce_hwseq.h"

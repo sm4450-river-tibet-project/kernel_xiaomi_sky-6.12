@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 #include <string.h>
-#include "perf_regs.h"
+#include <linux/perf_regs.h>
 #include "thread.h"
 #include "map.h"
 #include "maps.h"

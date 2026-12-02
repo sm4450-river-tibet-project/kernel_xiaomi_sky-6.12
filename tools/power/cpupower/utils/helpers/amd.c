@@ -8,7 +8,7 @@
 #include <pci/pci.h>
 
 #include "helpers/helpers.h"
-#include "cpufreq.h"
+#include <linux/cpufreq.h>
 #include "acpi_cppc.h"
 
 /* ACPI P-States Helper Functions for AMD Processors ***************/

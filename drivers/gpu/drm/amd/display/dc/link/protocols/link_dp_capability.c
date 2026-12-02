@@ -46,7 +46,7 @@
 #include "link/link_validation.h"
 #include "link_dp_training.h"
 #include "atomfirmware.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "link_enc_cfg.h"
 #include "dc_dmub_srv.h"
 #include "gpio_service_interface.h"

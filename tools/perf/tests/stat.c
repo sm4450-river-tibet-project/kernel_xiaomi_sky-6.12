@@ -2,7 +2,7 @@
 #include <linux/compiler.h>
 #include "event.h"
 #include "tests.h"
-#include "stat.h"
+#include <linux/stat.h>
 #include "counts.h"
 #include "debug.h"
 #include "util/synthetic-events.h"

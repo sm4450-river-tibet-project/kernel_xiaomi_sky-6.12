@@ -45,7 +45,6 @@ obj-$(CONFIG_POWER_RESET_QCOM_DOWNLOAD_MODE) += qcom-dload-mode.o
 
 obj-$(CONFIG_POWER_RESET_QCOM_REBOOT_REASON) += qcom-reboot-reason.o
 
-obj-$(CONFIG_POWER_RESET_QCOM) += msm-poweroff.o
 
 obj-$(CONFIG_POWER_RESET_QCOM_VM) += msm-vm-poweroff.o
 

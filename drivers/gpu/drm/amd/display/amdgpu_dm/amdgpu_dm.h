@@ -64,7 +64,7 @@
 */
 
 #include "irq_types.h"
-#include "signal_types.h"
+#include <linux/signal_types.h>
 #include "amdgpu_dm_crc.h"
 #include "mod_info_packet.h"
 struct aux_payload;

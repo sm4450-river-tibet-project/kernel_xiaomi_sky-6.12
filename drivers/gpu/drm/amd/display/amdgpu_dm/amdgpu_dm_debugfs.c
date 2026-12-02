@@ -33,7 +33,7 @@
 #include "amdgpu_dm_replay.h"
 #include "dm_helpers.h"
 #include "dmub/dmub_srv.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dsc.h"
 #include "link_hwss.h"
 #include "dc/dc_dmub_srv.h"

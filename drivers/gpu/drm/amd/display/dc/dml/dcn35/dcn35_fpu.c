@@ -23,7 +23,7 @@
  * Authors: AMD
  *
  */
-#include "resource.h"
+#include <linux/resource.h>
 #include "dcn35_fpu.h"
 #include "dcn31/dcn31_resource.h"
 #include "dcn32/dcn32_resource.h"

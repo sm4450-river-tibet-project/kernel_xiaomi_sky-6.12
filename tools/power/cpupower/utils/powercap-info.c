@@ -13,7 +13,7 @@
 
 #include <getopt.h>
 
-#include "powercap.h"
+#include <linux/powercap.h>
 #include "helpers/helpers.h"
 
 int powercap_show_all;

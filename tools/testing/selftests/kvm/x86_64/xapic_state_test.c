@@ -7,7 +7,7 @@
 
 #include "apic.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 
 struct xapic_vcpu {

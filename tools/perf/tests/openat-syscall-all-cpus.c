@@ -16,7 +16,7 @@
 #include "thread_map.h"
 #include <perf/cpumap.h>
 #include "debug.h"
-#include "stat.h"
+#include <linux/stat.h>
 #include "util/counts.h"
 
 static int test__openat_syscall_event_on_all_cpus(struct test_suite *test __maybe_unused,

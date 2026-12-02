@@ -15,7 +15,7 @@
 
 #include "kvm_util.h"
 
-#include "hyperv.h"
+#include <linux/hyperv.h>
 #include "vmx.h"
 
 static int ud_count;

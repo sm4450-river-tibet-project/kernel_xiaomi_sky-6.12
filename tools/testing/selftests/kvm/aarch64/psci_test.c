@@ -16,7 +16,7 @@
 #include <asm/cputype.h>
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 
 #define CPU_ON_ENTRY_ADDR 0xfeedf00dul

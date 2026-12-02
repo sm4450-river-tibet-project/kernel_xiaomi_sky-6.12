@@ -13,7 +13,7 @@
 #include <crypto/sha2.h>
 #include <cxlmem.h>
 
-#include "trace.h"
+#include <linux/trace.h>
 
 #define LSA_SIZE SZ_128K
 #define FW_SIZE SZ_64M

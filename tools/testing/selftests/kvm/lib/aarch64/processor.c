@@ -10,7 +10,7 @@
 
 #include "guest_modes.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "ucall_common.h"
 
 #include <linux/bitfield.h>

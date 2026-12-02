@@ -23,7 +23,7 @@
  *
  */
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "dm_services.h"
 #include "dce_calcs.h"
 #include "dc.h"

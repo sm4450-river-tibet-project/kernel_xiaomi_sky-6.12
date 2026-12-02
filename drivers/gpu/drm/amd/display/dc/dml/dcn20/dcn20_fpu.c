@@ -24,7 +24,7 @@
  *
  */
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "clk_mgr.h"
 #include "dchubbub.h"
 #include "dcn20/dcn20_resource.h"

@@ -14,7 +14,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm.h>
 
-#include "kernel/sched/sched.h"
+#include "../../../kernel/sched/sched.h"
 
 static void gh_virtio_pci_edge_dev_note(struct pci_dev *pdev)
 {

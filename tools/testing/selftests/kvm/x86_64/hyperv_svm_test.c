@@ -14,9 +14,9 @@
 #include "test_util.h"
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "svm_util.h"
-#include "hyperv.h"
+#include <linux/hyperv.h>
 
 #define L2_GUEST_STACK_SIZE 256
 

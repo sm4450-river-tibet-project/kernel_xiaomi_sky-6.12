@@ -5,8 +5,8 @@
  * Copyright (C) 2021, Red Hat Inc.
  */
 #include <stdint.h>
-#include "processor.h"
-#include "hyperv.h"
+#include <linux/processor.h>
+#include <linux/hyperv.h>
 
 const struct kvm_cpuid2 *kvm_get_supported_hv_cpuid(void)
 {

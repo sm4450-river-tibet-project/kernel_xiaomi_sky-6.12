@@ -27,7 +27,7 @@ static int max_nr_pipeline = MAX_NR_PIPELINE;
 /* This is the decimal value of max supported cpus by WALT.
  * Maximum number of supported cpus are calculated as MAX_CLUSTERS * MAX_CPUS_PER_CLUSTER
  */
-static u32 max_supported_cpus_value = GENMASK_TYPE(u32, (MAX_CLUSTERS * MAX_CPUS_PER_CLUSTER)-1, 0);
+static u32 max_supported_cpus_value = GENMASK( (MAX_CLUSTERS * MAX_CPUS_PER_CLUSTER)-1, 0);
 
 /*
  * CFS task prio range is [100 ... 139]

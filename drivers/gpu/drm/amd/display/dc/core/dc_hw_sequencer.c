@@ -29,7 +29,7 @@
 #include "hw_sequencer.h"
 #include "hw_sequencer_private.h"
 #include "basics/dc_common.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dc_dmub_srv.h"
 #include "dc_state_priv.h"
 

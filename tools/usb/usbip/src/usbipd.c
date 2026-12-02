@@ -36,7 +36,7 @@
 #include "usbip_device_driver.h"
 #include "usbip_common.h"
 #include "usbip_network.h"
-#include "list.h"
+#include <linux/list.h>
 
 #undef  PROGNAME
 #define PROGNAME "usbipd"

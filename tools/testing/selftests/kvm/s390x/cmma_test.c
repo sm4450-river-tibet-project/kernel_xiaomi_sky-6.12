@@ -17,7 +17,7 @@
 #include "kvm_util.h"
 #include "kselftest.h"
 #include "ucall_common.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define MAIN_PAGE_COUNT 512
 

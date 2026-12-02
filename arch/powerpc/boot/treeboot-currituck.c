@@ -28,7 +28,7 @@
 #include "dcr.h"
 #include "4xx.h"
 #include "44x.h"
-#include "libfdt.h"
+#include <linux/libfdt.h>
 
 BSS_STACK(4096);
 

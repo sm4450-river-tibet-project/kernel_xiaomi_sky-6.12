@@ -27,7 +27,7 @@
 #include "dm_services.h"
 #include "basics/dc_common.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "custom_float.h"
 #include "dcn10_hwseq.h"
 #include "dcn10/dcn10_hw_sequencer_debug.h"

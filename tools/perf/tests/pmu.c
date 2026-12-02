@@ -2,7 +2,7 @@
 #include "evlist.h"
 #include "evsel.h"
 #include "parse-events.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include "tests.h"
 #include "debug.h"

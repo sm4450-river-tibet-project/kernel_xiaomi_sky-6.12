@@ -15,7 +15,7 @@
 
 #include "debug.h"
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #ifndef __INLINE_DEBUG__
 #include "debug_private.h"

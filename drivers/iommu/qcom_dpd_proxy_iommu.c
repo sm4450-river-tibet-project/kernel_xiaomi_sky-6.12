@@ -15,7 +15,7 @@
 #include <linux/qcom_dpd_proxy.h>
 #include <linux/pci.h>
 #include <linux/adreno-smmu-priv.h>
-#include "drivers/iommu/dma-iommu.h"
+#include "dma-iommu.h"
 #include "qcom_dpd_proxy_tee.h"
 #include "arm/arm-smmu/arm-smmu.h"
 

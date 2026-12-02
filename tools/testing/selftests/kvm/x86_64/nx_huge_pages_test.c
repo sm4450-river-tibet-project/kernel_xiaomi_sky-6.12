@@ -11,7 +11,7 @@
 
 #include <test_util.h>
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define HPAGE_SLOT		10
 #define HPAGE_GPA		(4UL << 30) /* 4G prevents collision w/ slot 0 */

@@ -5,7 +5,7 @@
 #ifndef __DC_SPL_TRANSLATE_H__
 #define __DC_SPL_TRANSLATE_H__
 #include "dc.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dm_helpers.h"
 
 /* Map SPL input parameters to pipe context

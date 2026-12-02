@@ -94,7 +94,6 @@ obj-$(CONFIG_EDAC_VERSAL)		+= versal_edac.o
 
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_EDAC_QCOM) += qcom_edac.o
 
 obj-$(CONFIG_EDAC_KRYO_ARM64) += kryo_arm64_edac.o
 

@@ -61,7 +61,7 @@
 
 #include "hw_sequencer_private.h"
 #include "reg_helper.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "vm_helper.h"
 
 #include "dml/dcn302/dcn302_fpu.h"

@@ -30,7 +30,7 @@
 #include "dcn31/dcn31_init.h"
 #include "dcn35/dcn35_init.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dcn35_resource.h"
 #include "dml2/dml2_wrapper.h"

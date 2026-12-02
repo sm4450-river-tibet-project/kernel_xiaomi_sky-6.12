@@ -60,6 +60,6 @@ obj-$(CONFIG_USB_DWC3_RTK)		+= dwc3-rtk.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_USB_DWC3_MSM) += dwc3-msm.o
 dwc3-msm-objs += debug_ipc.o dwc3-msm-core.o dwc3-msm-ops.o
 
+obj-$(CONFIG_USB_DWC3_MSM) += dwc3-msm.o

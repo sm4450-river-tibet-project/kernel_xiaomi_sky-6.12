@@ -28,7 +28,7 @@
 
 /* include basic type headers only */
 #include "dc_dp_types.h"
-#include "signal_types.h"
+#include <linux/signal_types.h>
 #include "grph_object_id.h"
 #include "fixed31_32.h"
 

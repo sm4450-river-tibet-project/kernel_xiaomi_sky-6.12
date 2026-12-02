@@ -27,7 +27,7 @@
 #ifndef __DCN35_DWB_H
 #define __DCN35_DWB_H
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "dwb.h"
 #include "dcn30/dcn30_dwb.h"
 

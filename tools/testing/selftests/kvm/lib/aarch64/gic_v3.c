@@ -6,8 +6,8 @@
 #include <linux/sizes.h>
 
 #include "kvm_util.h"
-#include "processor.h"
-#include "delay.h"
+#include <linux/processor.h>
+#include <linux/delay.h>
 
 #include "gic.h"
 #include "gic_v3.h"

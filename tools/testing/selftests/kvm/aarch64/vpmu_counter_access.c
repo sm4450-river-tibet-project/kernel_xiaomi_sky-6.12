@@ -16,7 +16,7 @@
 #include <processor.h>
 #include <test_util.h>
 #include <vgic.h>
-#include <perf/arm_pmuv3.h>
+#include <linux/perf/arm_pmuv3.h>
 #include <linux/bitfield.h>
 
 /* The max number of the PMU event counters (excluding the cycle counter) */

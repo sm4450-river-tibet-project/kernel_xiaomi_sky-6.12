@@ -14,8 +14,8 @@
 
 #include <getopt.h>
 
-#include "cpufreq.h"
-#include "cpuidle.h"
+#include <linux/cpufreq.h>
+#include <linux/cpuidle.h>
 #include "helpers/helpers.h"
 
 #define NORM_FREQ_LEN 32

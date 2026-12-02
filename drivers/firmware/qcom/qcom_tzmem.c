@@ -58,6 +58,7 @@ bool qcom_tzmem_get_status(void)
 {
 	return qcom_tzmem_using_shm_bridge;
 }
+EXPORT_SYMBOL_GPL(qcom_tzmem_get_status);
 
 #if IS_ENABLED(CONFIG_QCOM_TZMEM_MODE_GENERIC)
 

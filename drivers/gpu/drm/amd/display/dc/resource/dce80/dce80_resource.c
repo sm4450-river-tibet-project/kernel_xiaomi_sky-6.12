@@ -31,7 +31,7 @@
 #include "link_encoder.h"
 #include "stream_encoder.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "irq/dce80/irq_service_dce80.h"
 #include "dce110/dce110_timing_generator.h"

@@ -28,7 +28,7 @@
 
 #include "os_types.h"
 #include "fixed31_32.h"
-#include "signal_types.h"
+#include <linux/signal_types.h>
 
 /******************************************************************************
  * Data types for Virtual HW Layer of DAL3.

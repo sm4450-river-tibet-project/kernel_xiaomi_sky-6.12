@@ -22,7 +22,7 @@
 #include <asm/debugreg.h>
 
 #include "kvm_emulate.h"
-#include "trace.h"
+#include <linux/trace.h>
 #include "mmu.h"
 #include "x86.h"
 #include "smm.h"

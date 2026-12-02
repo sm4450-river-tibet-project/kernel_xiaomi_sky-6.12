@@ -2,7 +2,7 @@
 #include "tests.h"
 #include "debug.h"
 #include "symbol.h"
-#include "sort.h"
+#include <linux/sort.h>
 #include "evsel.h"
 #include "evlist.h"
 #include "machine.h"

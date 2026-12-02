@@ -30,7 +30,7 @@
 #include "dc_plane_priv.h"
 
 #include "dm_services.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "link_enc_cfg.h"
 
 #if defined(CONFIG_DRM_AMD_DC_FP)

@@ -9,7 +9,7 @@
 #include <inttypes.h>
 
 #include "kvm_util.h"
-#include "hyperv.h"
+#include <linux/hyperv.h>
 #include "test_util.h"
 #include "vmx.h"
 

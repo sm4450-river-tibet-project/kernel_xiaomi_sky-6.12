@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "apic.h"
 
 #define DR6_BD		(1 << 13)

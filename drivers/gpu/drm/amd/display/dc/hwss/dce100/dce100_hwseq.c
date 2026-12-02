@@ -27,7 +27,7 @@
 #include "core_types.h"
 #include "clk_mgr.h"
 #include "dce100_hwseq.h"
-#include "resource.h"
+#include <linux/resource.h>
 
 #include "dce110/dce110_hwseq.h"
 

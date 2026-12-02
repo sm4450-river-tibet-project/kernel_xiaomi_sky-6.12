@@ -36,7 +36,7 @@
 #include <openssl/x509.h>
 
 #include <kselftest.h>
-#include <include/uapi/linux/fsverity.h>
+#include <uapi/linux/fsverity.h>
 
 #include "utils.h"
 

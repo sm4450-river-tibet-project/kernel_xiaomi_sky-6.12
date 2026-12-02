@@ -4,7 +4,7 @@
 #include "../../util/debug.h"
 #ifndef REMOTE_UNWIND_LIBUNWIND
 #include <libunwind.h>
-#include "perf_regs.h"
+#include <linux/perf_regs.h>
 #include "../../util/unwind.h"
 #endif
 

@@ -13,7 +13,7 @@
 #include <err.h>
 
 #include "../kselftest.h"
-#include <include/vdso/time64.h>
+#include <vdso/time64.h>
 #include "vm_util.h"
 
 #define KSM_SYSFS_PATH "/sys/kernel/mm/ksm/"

@@ -13,7 +13,7 @@
  * more details.
  */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "ia_css_pipeline.h"
 #include "ia_css_isp_param.h"

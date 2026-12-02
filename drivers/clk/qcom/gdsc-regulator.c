@@ -28,7 +28,7 @@
 #include <linux/pm.h>
 #include <linux/suspend.h>
 
-#include "drivers/regulator/internal.h"
+#include "../../regulator/internal.h"
 #include "gdsc-debug.h"
 
 #define CREATE_TRACE_POINTS

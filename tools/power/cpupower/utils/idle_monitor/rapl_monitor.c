@@ -16,7 +16,7 @@
 
 #include "idle_monitor/cpupower-monitor.h"
 #include "helpers/helpers.h"
-#include "powercap.h"
+#include <linux/powercap.h>
 
 #define MAX_RAPL_ZONES 10
 

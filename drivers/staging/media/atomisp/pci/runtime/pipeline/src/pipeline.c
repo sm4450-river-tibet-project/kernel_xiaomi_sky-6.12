@@ -13,7 +13,7 @@
  * more details.
  */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "ia_css_debug.h"
 #include "sw_event_global.h"		/* encode_sw_event */

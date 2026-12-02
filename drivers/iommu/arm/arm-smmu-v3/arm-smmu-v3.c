@@ -26,7 +26,7 @@
 #include <linux/virtio_ids.h>
 
 #include "arm-smmu-v3.h"
-#include "drivers/iommu/dma-iommu.h"
+#include "../../dma-iommu.h"
 
 static bool disable_msipolling;
 module_param(disable_msipolling, bool, 0444);

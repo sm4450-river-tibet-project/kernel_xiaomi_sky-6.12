@@ -4,8 +4,8 @@
  */
 
 #include <crypto/algapi.h>
-#include "drivers/mmc/host/sdhci-cqhci.h"
-#include "drivers/mmc/host/sdhci-pltfm.h"
+#include "sdhci-cqhci.h"
+#include "sdhci-pltfm.h"
 #include "cqhci-crypto-qti.h"
 #include <linux/blk-crypto-profile.h>
 #include <soc/qcom/ice.h>

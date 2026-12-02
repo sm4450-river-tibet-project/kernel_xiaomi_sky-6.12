@@ -23,7 +23,7 @@
  *
  */
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "clk_mgr.h"
 #include "dcn20/dcn20_resource.h"
 #include "dcn302/dcn302_resource.h"

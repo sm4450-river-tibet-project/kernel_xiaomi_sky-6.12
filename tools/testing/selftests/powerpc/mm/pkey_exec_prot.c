@@ -15,7 +15,7 @@
 
 #include <unistd.h>
 
-#include "pkeys.h"
+#include <linux/pkeys.h>
 
 #define PPC_INST_NOP	0x60000000
 #define PPC_INST_TRAP	0x7fe00008

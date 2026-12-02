@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 
 /* Arbitrarily selected to avoid overlaps with anything else */

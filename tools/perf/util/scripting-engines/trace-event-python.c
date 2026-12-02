@@ -54,7 +54,7 @@
 #include "symbol.h"
 #include "thread_map.h"
 #include "print_binary.h"
-#include "stat.h"
+#include <linux/stat.h>
 #include "mem-events.h"
 #include "util/perf_regs.h"
 

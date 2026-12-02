@@ -71,7 +71,6 @@ ccflags-y += -I$(src)
 
 obj-$(CONFIG_PINCTRL_CANOE) += pinctrl-canoe.o
 
-obj-$(CONFIG_PINCTRL_MSM) += pinctrl-msm.o
 
 obj-$(CONFIG_PINCTRL_SCUBA) += pinctrl-scuba.o
 
@@ -103,7 +102,6 @@ obj-$(CONFIG_PINCTRL_DIREWOLF) += pinctrl-direwolf.o
 
 obj-$(CONFIG_PINCTRL_LEMANS) += pinctrl-lemans.o
 
-obj-$(CONFIG_PINCTRL_X1E80100) += pinctrl-x1e80100.o
 
 obj-$(CONFIG_PINCTRL_MONACO_AUTO) += pinctrl-monaco_auto.o
 

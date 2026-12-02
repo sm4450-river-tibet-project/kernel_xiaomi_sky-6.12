@@ -27,7 +27,7 @@
 #define MOD_HDCP_H_
 
 #include "os_types.h"
-#include "signal_types.h"
+#include <linux/signal_types.h>
 
 /* Forward Declarations */
 struct mod_hdcp;

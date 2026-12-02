@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include "kvm_util.h"
 #include "test_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define REG_MASK (KVM_REG_ARCH_MASK | KVM_REG_SIZE_MASK)
 

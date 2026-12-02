@@ -5,7 +5,7 @@
 #include "linux/perf_event.h"
 #include "tests.h"
 #include "debug.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include "header.h"
 #include "../perf-sys.h"

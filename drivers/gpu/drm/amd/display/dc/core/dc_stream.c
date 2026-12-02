@@ -27,7 +27,7 @@
 #include "basics/dc_common.h"
 #include "dc.h"
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "ipp.h"
 #include "timing_generator.h"
 #include "dc_dmub_srv.h"

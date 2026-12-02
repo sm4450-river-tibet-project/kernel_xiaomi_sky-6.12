@@ -11,8 +11,8 @@
 
 #include <gic.h>
 #include "gic_private.h"
-#include "processor.h"
-#include "spinlock.h"
+#include <linux/processor.h>
+#include <linux/spinlock.h>
 
 static const struct gic_common_ops *gic_common_ops;
 static struct spinlock gic_lock;

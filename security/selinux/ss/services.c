@@ -45,7 +45,7 @@
 #include <linux/errno.h>
 #include <linux/in.h>
 #include <linux/sched.h>
-#include <linux/audit.h>
+#include "audit.h"
 #include <linux/vmalloc.h>
 #include <linux/lsm_hooks.h>
 #include <net/netlabel.h>
@@ -64,7 +64,6 @@
 #include "netlabel.h"
 #include "xfrm.h"
 #include "ebitmap.h"
-#include "audit.h"
 #include "policycap_names.h"
 #include "ima.h"
 

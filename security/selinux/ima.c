@@ -8,9 +8,8 @@
  * using IMA subsystem.
  */
 #include <linux/vmalloc.h>
-#include <linux/ima.h>
-#include "security.h"
 #include "ima.h"
+#include "security.h"
 
 /*
  * selinux_ima_collect_state - Read selinux configuration settings

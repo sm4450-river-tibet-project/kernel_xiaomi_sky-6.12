@@ -6,7 +6,7 @@
 #include <sys/ioctl.h>
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define CPUID_MWAIT (1u << 3)
 

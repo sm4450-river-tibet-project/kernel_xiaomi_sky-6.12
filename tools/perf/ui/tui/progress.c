@@ -4,7 +4,7 @@
 #include "../libslang.h"
 #include "../ui.h"
 #include "tui.h"
-#include "units.h"
+#include <linux/units.h>
 #include "../browser.h"
 
 static void __tui_progress__init(struct ui_progress *p)

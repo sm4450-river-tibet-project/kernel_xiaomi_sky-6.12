@@ -5,7 +5,7 @@
 #include "guest_modes.h"
 
 #ifdef __aarch64__
-#include "processor.h"
+#include <linux/processor.h>
 enum vm_guest_mode vm_mode_default;
 #endif
 

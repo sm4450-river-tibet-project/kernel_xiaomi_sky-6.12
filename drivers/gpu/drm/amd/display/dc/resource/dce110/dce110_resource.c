@@ -28,7 +28,7 @@
 #include "link_encoder.h"
 #include "stream_encoder.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "dce110/dce110_resource.h"
 #include "include/irq_service_interface.h"
 #include "dce/dce_audio.h"

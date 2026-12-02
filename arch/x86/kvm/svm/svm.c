@@ -2,13 +2,13 @@
 
 #include <linux/kvm_host.h>
 
-#include "irq.h"
+#include <linux/irq.h>
 #include "mmu.h"
 #include "kvm_cache_regs.h"
 #include "x86.h"
 #include "smm.h"
 #include "cpuid.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 
 #include <linux/module.h>
 #include <linux/mod_devicetable.h>
@@ -44,7 +44,7 @@
 
 #include <trace/events/ipi.h>
 
-#include "trace.h"
+#include <linux/trace.h>
 
 #include "svm.h"
 #include "svm_ops.h"

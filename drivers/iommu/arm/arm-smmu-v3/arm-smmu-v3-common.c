@@ -17,7 +17,7 @@
 #include <linux/virtio_ids.h>
 
 #include "arm-smmu-v3.h"
-#include "drivers/iommu/dma-iommu.h"
+#include "../../dma-iommu.h"
 
 struct arm_smmu_option_prop {
 	u32 opt;

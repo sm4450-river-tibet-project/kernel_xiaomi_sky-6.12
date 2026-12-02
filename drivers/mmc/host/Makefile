@@ -115,10 +115,6 @@ sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_MMC_CQHCI) += cqhci.o
-cqhci-objs += cqhci-core.o
-cqhci-$(CONFIG_MMC_CRYPTO) += cqhci-crypto.o
 cqhci-$(CONFIG_MMC_CRYPTO_QTI) += cqhci-crypto-qti.o
 
-obj-$(CONFIG_MMC_SDHCI_MSM) += sdhci-msm.o
 

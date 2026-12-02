@@ -12,7 +12,7 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "apic.h"
 
 static void guest_bsp_vcpu(void *arg)

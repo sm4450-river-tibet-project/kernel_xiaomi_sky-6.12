@@ -34,7 +34,7 @@
 #include "core_status.h"
 #include "core_types.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 
 #define DC_LOGGER \
 	dc->ctx->logger

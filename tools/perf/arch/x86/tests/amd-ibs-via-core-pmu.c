@@ -2,7 +2,7 @@
 #include "arch-tests.h"
 #include "linux/perf_event.h"
 #include "tests/tests.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include "../perf-sys.h"
 #include "debug.h"

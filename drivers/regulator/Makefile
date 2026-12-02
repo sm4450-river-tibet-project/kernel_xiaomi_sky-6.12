@@ -213,9 +213,6 @@ obj-$(CONFIG_REGULATOR_PROXY_CONSUMER) += proxy-consumer.o
 
 obj-$(CONFIG_REGULATOR_QCOM_AMOLED) += qcom-amoled-regulator.o
 
-obj-$(CONFIG_REGULATOR_QTI_FIXED_VOLTAGE) += qti-fixed-regulator.o
-qti-fixed-regulator-objs += qti_fixed_regulator.o
-CFLAGS_qti_fixed_regulator.o += -DQTI_FIXED_REGULATOR
 
 obj-$(CONFIG_REGULATOR_QTI_OCP_NOTIFIER) += qti-ocp-notifier.o
 

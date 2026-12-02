@@ -9,7 +9,7 @@
 #include "kvm_util.h"
 #include "kselftest.h"
 #include "ucall_common.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define CR0_FETCH_PROTECTION_OVERRIDE	(1UL << (63 - 38))
 #define CR0_STORAGE_PROTECTION_OVERRIDE	(1UL << (63 - 39))

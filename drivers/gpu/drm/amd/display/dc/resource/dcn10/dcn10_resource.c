@@ -28,7 +28,7 @@
 
 #include "dcn10/dcn10_init.h"
 
-#include "resource.h"
+#include <linux/resource.h>
 #include "include/irq_service_interface.h"
 #include "dcn10/dcn10_resource.h"
 #include "dcn10/dcn10_ipp.h"

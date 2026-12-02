@@ -3,7 +3,7 @@
 #include "debug.h"
 #include "evlist.h"
 #include "evsel.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include "tests/tests.h"
 

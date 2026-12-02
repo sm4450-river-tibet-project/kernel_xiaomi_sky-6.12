@@ -22,7 +22,7 @@
 #undef CREATE_TRACE_POINTS
 #include <trace/hooks/mm.h>
 #include <trace/hooks/fault.h>
-#include "mm/cma.h"
+#include "../../../mm/cma.h"
 
 static bool is_el1_instruction_abort(unsigned long esr)
 {

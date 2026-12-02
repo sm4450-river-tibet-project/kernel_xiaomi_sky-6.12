@@ -18,7 +18,7 @@
 #include <math_support.h>
 #include <gdc_device.h>	/* HR_GDC_N */
 
-#include "hmm.h"
+#include <linux/hmm.h>
 
 #include "isp.h"	/* ISP_VEC_NELEMS */
 

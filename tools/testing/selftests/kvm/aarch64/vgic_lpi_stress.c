@@ -14,7 +14,7 @@
 #include "gic.h"
 #include "gic_v3.h"
 #include "gic_v3_its.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "ucall.h"
 #include "vgic.h"
 

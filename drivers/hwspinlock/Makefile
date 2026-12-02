@@ -14,5 +14,4 @@ obj-$(CONFIG_HSEM_U8500)		+= u8500_hsem.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_HWSPINLOCK_QCOM) += qcom_hwspinlock.o
 

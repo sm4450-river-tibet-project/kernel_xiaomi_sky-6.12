@@ -16,7 +16,7 @@
 #include <soc/qcom/ice.h>
 #include <ufs/ufshcd.h>
 #include <ufs/unipro.h>
-#include "drivers/ufs/host/ufshcd-pltfrm.h"
+#include "ufshcd-pltfrm.h"
 
 #define MAX_UFS_QCOM_HOSTS	2
 #define MAX_U32                 (~(u32)0)

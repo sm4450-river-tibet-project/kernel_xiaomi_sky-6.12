@@ -28,7 +28,7 @@
 #include "dc_bios_types.h"
 #include "core_types.h"
 #include "core_status.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dm_helpers.h"
 #include "dce110_hwseq.h"
 #include "dce110/dce110_timing_generator.h"

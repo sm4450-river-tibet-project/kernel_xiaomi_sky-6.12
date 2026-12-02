@@ -12,7 +12,7 @@
 #include <sys/types.h>
 #include "kvm_util.h"
 #include "test_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "sbi.h"
 #include "arch_timer.h"
 #include "ucall_common.h"

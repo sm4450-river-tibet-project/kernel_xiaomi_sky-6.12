@@ -45,7 +45,7 @@
 #include "link/link_validation.h"
 #include "atomfirmware.h"
 #include "link_enc_cfg.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dm_helpers.h"
 
 #define DC_LOGGER \

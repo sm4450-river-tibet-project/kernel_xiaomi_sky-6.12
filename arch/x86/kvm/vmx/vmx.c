@@ -56,14 +56,14 @@
 #include "cpuid.h"
 #include "hyperv.h"
 #include "kvm_onhyperv.h"
-#include "irq.h"
+#include <linux/irq.h>
 #include "kvm_cache_regs.h"
 #include "lapic.h"
 #include "mmu.h"
 #include "nested.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "sgx.h"
-#include "trace.h"
+#include <linux/trace.h>
 #include "vmcs.h"
 #include "vmcs12.h"
 #include "vmx.h"

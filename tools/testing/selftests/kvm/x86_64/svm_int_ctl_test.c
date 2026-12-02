@@ -9,7 +9,7 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "svm_util.h"
 #include "apic.h"
 

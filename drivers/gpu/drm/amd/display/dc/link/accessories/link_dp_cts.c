@@ -30,7 +30,7 @@
 #include "link/protocols/link_dp_training_fixed_vs_pe_retimer.h"
 #include "link/protocols/link_dp_capability.h"
 #include "link/link_dpms.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dm_helpers.h"
 #include "dc_dmub_srv.h"
 #include "dce/dmub_hw_lock_mgr.h"

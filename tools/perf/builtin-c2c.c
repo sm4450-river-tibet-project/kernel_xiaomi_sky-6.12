@@ -28,7 +28,7 @@
 #include "mem-events.h"
 #include "session.h"
 #include "hist.h"
-#include "sort.h"
+#include <linux/sort.h>
 #include "tool.h"
 #include "cacheline.h"
 #include "data.h"

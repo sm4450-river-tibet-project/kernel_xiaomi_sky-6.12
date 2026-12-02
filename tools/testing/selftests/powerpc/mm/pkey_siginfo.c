@@ -19,7 +19,7 @@
 #include <pthread.h>
 #include <sys/mman.h>
 
-#include "pkeys.h"
+#include <linux/pkeys.h>
 
 #define PPC_INST_NOP	0x60000000
 #define PPC_INST_BLR	0x4e800020

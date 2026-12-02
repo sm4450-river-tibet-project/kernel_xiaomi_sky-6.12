@@ -200,5 +200,4 @@ obj-$(CONFIG_S390)		+= s390/
 # Subdirectories
 obj-y += eom/
 obj-y += eom/pcie/
-obj-y += hwtracing/
 

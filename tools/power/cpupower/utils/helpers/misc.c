@@ -7,7 +7,7 @@
 
 #include "helpers/helpers.h"
 #include "helpers/sysfs.h"
-#include "cpufreq.h"
+#include <linux/cpufreq.h>
 
 #if defined(__i386__) || defined(__x86_64__)
 

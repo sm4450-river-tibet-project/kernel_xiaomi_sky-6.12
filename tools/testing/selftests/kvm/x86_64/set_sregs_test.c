@@ -19,7 +19,7 @@
 #include "test_util.h"
 
 #include "kvm_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 #define TEST_INVALID_CR_BIT(vcpu, cr, orig, bit)				\
 do {										\

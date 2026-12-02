@@ -31,7 +31,7 @@
 #include "link_validation.h"
 #include "protocols/link_dp_capability.h"
 #include "protocols/link_dp_dpia_bw.h"
-#include "resource.h"
+#include <linux/resource.h>
 
 #define DC_LOGGER_INIT(logger)
 

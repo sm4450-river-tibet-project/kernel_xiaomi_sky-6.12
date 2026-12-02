@@ -6,9 +6,9 @@
  * Copyright (c) 2021, Google LLC.
  */
 #include "arch_timer.h"
-#include "delay.h"
+#include <linux/delay.h>
 #include "gic.h"
-#include "processor.h"
+#include <linux/processor.h>
 #include "timer_test.h"
 #include "ucall_common.h"
 #include "vgic.h"

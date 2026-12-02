@@ -10,8 +10,8 @@
 
 #include "test_util.h"
 #include "kvm_util.h"
-#include "processor.h"
-#include "hyperv.h"
+#include <linux/processor.h>
+#include <linux/hyperv.h>
 
 /*
  * HYPERV_CPUID_ENLIGHTMENT_INFO.EBX is not a 'feature' CPUID leaf

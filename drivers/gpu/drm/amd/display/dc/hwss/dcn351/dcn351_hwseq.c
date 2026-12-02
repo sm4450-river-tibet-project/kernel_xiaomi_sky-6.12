@@ -25,7 +25,7 @@
  */
 
 #include "core_types.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "dcn351_hwseq.h"
 #include "dcn35/dcn35_hwseq.h"
 

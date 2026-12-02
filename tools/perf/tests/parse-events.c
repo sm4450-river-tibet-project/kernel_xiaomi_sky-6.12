@@ -5,7 +5,7 @@
 #include <api/fs/fs.h>
 #include "tests.h"
 #include "debug.h"
-#include "pmu.h"
+#include <linux/pmu.h>
 #include "pmus.h"
 #include <dirent.h>
 #include <errno.h>

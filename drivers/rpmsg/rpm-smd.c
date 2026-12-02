@@ -32,7 +32,7 @@
 #include <soc/qcom/rpm-smd.h>
 #include <soc/qcom/mpm.h>
 
-#include "drivers/rpmsg/rpmsg_internal.h"
+#include "rpmsg_internal.h"
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/trace_rpm_smd.h>

@@ -5,7 +5,7 @@
  * Copyright (C) 2019, Red Hat, Inc.
  */
 
-#include "processor.h"
+#include <linux/processor.h>
 #include "kvm_util.h"
 
 #define PAGES_PER_REGION 4

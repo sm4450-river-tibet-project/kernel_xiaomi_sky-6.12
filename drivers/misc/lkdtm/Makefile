@@ -27,7 +27,4 @@ $(obj)/rodata_objcopy.o: $(obj)/rodata.o FORCE
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_LKDTM) += lkdtm.o
-lkdtm-objs += core.o bugs.o heap.o perms.o refcount.o rodata_objcopy.o usercopy.o stackleak.o cfi.o fortify.o
-lkdtm-$(CONFIG_PPC_64S_HASH_MMU) += powerpc.o
 

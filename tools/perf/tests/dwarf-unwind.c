@@ -10,7 +10,7 @@
 #include "machine.h"
 #include "event.h"
 #include "../util/unwind.h"
-#include "perf_regs.h"
+#include <linux/perf_regs.h>
 #include "map.h"
 #include "symbol.h"
 #include "thread.h"

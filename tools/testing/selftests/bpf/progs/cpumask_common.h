@@ -4,7 +4,7 @@
 #ifndef _CPUMASK_COMMON_H
 #define _CPUMASK_COMMON_H
 
-#include "errno.h"
+#include <linux/errno.h>
 #include <stdbool.h>
 
 /* Should use BTF_FIELDS_MAX, but it is not always available in vmlinux.h,

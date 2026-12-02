@@ -7,9 +7,9 @@
 #include <asm/cpu.h>
 
 #include "lapic.h"
-#include "irq.h"
+#include <linux/irq.h>
 #include "posted_intr.h"
-#include "trace.h"
+#include <linux/trace.h>
 #include "vmx.h"
 
 /*

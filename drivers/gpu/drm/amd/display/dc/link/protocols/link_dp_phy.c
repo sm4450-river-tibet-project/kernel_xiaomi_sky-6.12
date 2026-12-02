@@ -35,7 +35,7 @@
 #include "link_dp_training.h"
 #include "link_dp_capability.h"
 #include "clk_mgr.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "link_enc_cfg.h"
 #include "atomfirmware.h"
 #define DC_LOGGER \

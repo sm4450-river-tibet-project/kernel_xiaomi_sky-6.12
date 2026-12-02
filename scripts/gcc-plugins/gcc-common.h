@@ -14,7 +14,7 @@
 #include "coretypes.h"
 #include "tm.h"
 #include "line-map.h"
-#include "input.h"
+#include <linux/input.h>
 #include "tree.h"
 
 #include "tree-inline.h"

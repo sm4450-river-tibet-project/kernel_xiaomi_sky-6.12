@@ -19,6 +19,5 @@ obj-$(CONFIG_VIRTIO_DEBUG) += virtio_debug.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_VIRTIO_MEM) += virtio_mem.o
-virtio_mem-objs += virtio_mem.o qti_virtio_mem.o
+virtio_mem-objs += qti_virtio_mem.o
 

@@ -15,8 +15,8 @@
 #include <sys/statfs.h>
 #include <sys/types.h>
 
-#include <include/uapi/linux/android_fuse.h>
-#include <include/uapi/linux/fuse.h>
+#include <uapi/linux/android_fuse.h>
+#include <uapi/linux/fuse.h>
 
 #define PAGE_SIZE 4096
 #define FUSE_POSTFILTER 0x20000

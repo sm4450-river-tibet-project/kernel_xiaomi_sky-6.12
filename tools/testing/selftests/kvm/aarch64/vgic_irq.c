@@ -12,7 +12,7 @@
 #include <sys/eventfd.h>
 #include <linux/sizes.h>
 
-#include "processor.h"
+#include <linux/processor.h>
 #include "test_util.h"
 #include "kvm_util.h"
 #include "gic.h"

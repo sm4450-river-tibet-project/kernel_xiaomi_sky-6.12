@@ -25,7 +25,7 @@
 
 
 #include "reg_helper.h"
-#include "resource.h"
+#include <linux/resource.h>
 #include "mcif_wb.h"
 #include "dcn20_mmhubbub.h"
 

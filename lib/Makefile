@@ -401,5 +401,4 @@ subdir-$(CONFIG_FORTIFY_SOURCE) += test_fortify
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_TEST_USER_COPY) += test_user_copy.o
 

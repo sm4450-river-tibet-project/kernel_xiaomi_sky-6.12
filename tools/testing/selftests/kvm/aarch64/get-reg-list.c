@@ -13,7 +13,7 @@
 #include <stdio.h>
 #include "kvm_util.h"
 #include "test_util.h"
-#include "processor.h"
+#include <linux/processor.h>
 
 struct feature_id_reg {
 	__u64 reg;

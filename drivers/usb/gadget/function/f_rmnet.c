@@ -22,7 +22,7 @@
 #include <linux/module.h>
 
 #include "u_data_ipa.h"
-#include "configfs.h"
+#include <linux/configfs.h>
 
 #define RMNET_NOTIFY_INTERVAL	5
 #define RMNET_MAX_NOTIFY_SIZE	sizeof(struct usb_cdc_notification)
