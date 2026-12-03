@@ -87,7 +87,7 @@ config GH_VIRT_WATCHDOG
 
 config GH_VCPU_MGR
 	tristate "Manage Secondary VM's vCPU"
-	depends on GUNYAH
+	depends on GUNYAH && !GH_PROXY_SCHED
 	help
 	  To support preemption of vCPUs of a secondary VM without causing
 	  Watchdog bite on the secondary VM, use this VCPU mgr. This is
