@@ -15,7 +15,7 @@
 #include <soc/qcom/secure_buffer.h>
 #include <linux/sizes.h>
 #include "gh_rm_drv_private.h"
-#include "mem-prot.h"
+#include <linux/mem-prot.h>
 
 /* heap mem parcel flags */
 #define RM_HEAP_MEM_ADDED	((uint8_t)0x1)
