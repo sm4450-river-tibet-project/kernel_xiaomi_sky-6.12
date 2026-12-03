@@ -1152,7 +1152,7 @@ static int smmu_domain_finalise(struct hyp_arm_smmu_v3_device *smmu,
 	}
 
 	hyp_spin_lock(&smmu_domain->pgt_lock);
-	smmu_domain->pgtable = kvm_arm_io_pgtable_alloc(&cfg, domain, &ret);
+	smmu_domain->pgtable = kvm_arm_io_pgtable_alloc(&cfg, domain, &ret, idmapped);
 	hyp_spin_unlock(&smmu_domain->pgt_lock);
 	if (ret)
 		return ret;
