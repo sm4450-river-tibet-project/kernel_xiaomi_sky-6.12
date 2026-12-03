@@ -25,9 +25,7 @@ obj-$(CONFIG_QTI_LMH_CPU_VDD_COOLING_DEVICE) += lmh_cpu_vdd_cdev.o
 
 obj-$(CONFIG_MAX31760_FAN_CONTROLLER) += max31760_fan.o
 
-obj-$(CONFIG_QCOM_SPMI_TEMP_ALARM) += qcom-spmi-temp-alarm.o
 
-obj-$(CONFIG_QCOM_TSENS) += qcom_tsens.o
 qcom_tsens-objs += tsens-8960.o tsens-v0_1.o tsens-v1.o tsens-v2.o tsens.o
 
 obj-$(CONFIG_QTI_CPUFREQ_CDEV) += qti_cpufreq_cdev.o
@@ -60,7 +58,6 @@ obj-$(CONFIG_QTI_THERMAL_LIMITS_DCVS) += msm_lmh_dcvs.o
 
 obj-$(CONFIG_QTI_THERMAL_LMH_STATS) += lmh_stats.o
 
-obj-$(CONFIG_QCOM_SPMI_ADC_TM5) += qcom-spmi-adc-tm5.o
 
 obj-$(CONFIG_THERMAL_TSENS_LEGACY) += msm-tsens-driver.o
 msm-tsens-driver-objs += tsens2xxx.o tsens-dbg.o tsens1xxx.o msm-tsens.o

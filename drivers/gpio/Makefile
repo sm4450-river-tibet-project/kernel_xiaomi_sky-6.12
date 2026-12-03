@@ -207,5 +207,4 @@ obj-$(CONFIG_GPIO_ZYNQMP_MODEPIN)	+= gpio-zynqmp-modepin.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_GPIO_VIRTIO) += gpio-virtio.o
 

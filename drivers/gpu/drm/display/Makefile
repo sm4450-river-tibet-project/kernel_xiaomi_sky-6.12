@@ -28,7 +28,6 @@ obj-$(CONFIG_DRM_DISPLAY_HELPER) += drm_display_helper.o
 
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_DRM_DISPLAY_HELPER) += drm_display_helper.o
 drm_display_helper-objs += drm_display_helper_mod.o
 drm_display_helper-$(CONFIG_DRM_DISPLAY_DP_HELPER) += drm_dp_dual_mode_helper.o drm_dp_helper.o drm_dp_mst_topology.o drm_dsc_helper.o
 drm_display_helper-$(CONFIG_DRM_DISPLAY_DP_TUNNEL) += drm_dp_tunnel.o

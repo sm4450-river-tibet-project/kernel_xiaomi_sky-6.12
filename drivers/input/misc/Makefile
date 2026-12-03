@@ -96,7 +96,6 @@ obj-$(CONFIG_INPUT_IDEAPAD_SLIDEBAR)	+= ideapad_slidebar.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_INPUT_PM8941_PWRKEY) += pm8941-pwrkey.o
 
 obj-$(CONFIG_INPUT_QCOM_HV_HAPTICS) += qcom-hv-haptics.o
 

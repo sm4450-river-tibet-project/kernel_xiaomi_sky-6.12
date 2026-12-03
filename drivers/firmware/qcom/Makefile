@@ -17,7 +17,6 @@ obj-y += pkvm-secure-memory-manager/
 obj-y += pkvm-smc-filter/
 obj-y += si_core/
 
-obj-$(CONFIG_QCOM_SCM) += qcom-scm.o
 qcom-scm-objs += qcom_scm-legacy.o qcom_scm-smc.o qcom_scm.o
 qcom-scm-$(CONFIG_QTEE_SHM_BRIDGE) += qtee_shmbridge.o
 qcom-scm-$(CONFIG_MSM_HAB) += qcom_scm_hab.o

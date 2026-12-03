@@ -8,6 +8,5 @@ obj-$(CONFIG_QCA807X_PHY)	+= qca807x.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_QCA808X_PHY) += qca808x.o
 qca808x-objs += qca808x.o qcom-phy-lib.o
 

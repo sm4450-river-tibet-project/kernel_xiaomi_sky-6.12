@@ -155,5 +155,4 @@ ccflags-y += -I$(src)
 
 # Subdirectories
 
-obj-$(CONFIG_COMMON_CLK_SCMI) += clk-scmi.o
 

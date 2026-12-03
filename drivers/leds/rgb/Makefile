@@ -10,5 +10,4 @@ obj-$(CONFIG_LEDS_MT6370_RGB)		+= leds-mt6370-rgb.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_LEDS_QCOM_LPG) += leds-qcom-lpg.o
 

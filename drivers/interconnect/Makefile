@@ -14,5 +14,4 @@ obj-$(CONFIG_INTERCONNECT_CLK)		+= icc-clk.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_INTERCONNECT_CLK) += icc-clk.o
 

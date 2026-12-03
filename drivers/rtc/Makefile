@@ -195,5 +195,4 @@ obj-$(CONFIG_RTC_DRV_ZYNQMP)	+= rtc-zynqmp.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_RTC_DRV_PM8XXX) += rtc-pm8xxx.o
 

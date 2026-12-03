@@ -38,5 +38,4 @@ obj-$(CONFIG_USB_ONBOARD_DEV)		+= onboard_usb_dev.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_USB_LINK_LAYER_TEST) += lvstest.o
 

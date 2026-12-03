@@ -80,7 +80,6 @@ obj-$(CONFIG_INTERCONNECT_QCOM_SMD_RPM) += icc-smd-rpm.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_INTERCONNECT_QCOM_BCM_VOTER) += icc-bcm-voter.o
 icc-bcm-voter-objs += bcm-voter.o
 
 obj-$(CONFIG_INTERCONNECT_QCOM_DEBUG) += icc-debug.o
@@ -99,7 +98,6 @@ qnoc-chora-objs += chora.o
 obj-$(CONFIG_INTERCONNECT_QCOM_X1P42100) += qnoc-x1p42100.o
 qnoc-x1p42100-objs += x1p42100.o
 
-obj-$(CONFIG_INTERCONNECT_QCOM_X1E80100) += qnoc-x1e80100.o
 qnoc-x1e80100-objs += x1e80100.o
 
 obj-$(CONFIG_INTERCONNECT_QCOM_MALABAR) += qnoc-malabar.o

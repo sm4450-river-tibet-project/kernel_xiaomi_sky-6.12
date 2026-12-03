@@ -211,5 +211,4 @@ endif
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_CHR_DEV_SG) += sg.o
 

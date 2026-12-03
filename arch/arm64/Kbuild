@@ -12,9 +12,5 @@ subdir- += boot
 
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 # SPDX-License-Identifier: GPL-2.0-only
-obj-$(CONFIG_KVM)	+= kvm/
-obj-$(CONFIG_XEN)	+= xen/
-obj-$(subst m,y,$(CONFIG_HYPERV))	+= hyperv/
 obj-$(CONFIG_GUNYAH)	+= gunyah/
-obj-$(CONFIG_CRYPTO)	+= crypto/
 

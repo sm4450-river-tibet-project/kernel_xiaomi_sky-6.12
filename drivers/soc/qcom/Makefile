@@ -104,7 +104,6 @@ obj-$(CONFIG_QCOM_LLCC_HEURISTICS) += llcc_heuristics.o
 
 obj-$(CONFIG_QCOM_LLCC_DEBUG) += llcc_perf_debug.o
 
-obj-$(CONFIG_QCOM_MDT_LOADER) += mdt_loader.o
 
 obj-$(CONFIG_QCOM_MEM_OFFLINE) += mem-offline.o
 
@@ -134,17 +133,13 @@ obj-$(CONFIG_MSM_POWER_STATE) += power_state.o
 
 obj-$(CONFIG_QCOM_POWER_MODE) += power_mode.o
 
-obj-$(CONFIG_QCOM_PD_MAPPER) += qcom_pd_mapper.o
 
-obj-$(CONFIG_QCOM_PDR_MSG) += qcom_pdr_msg.o
 
-obj-$(CONFIG_QCOM_PDR_HELPERS) += pdr_interface.o
 
 obj-$(CONFIG_QTI_PMIC_GLINK_DEBUG) += pmic-glink-debug.o
 
 obj-$(CONFIG_QTI_PMIC_PON_LOG) += pmic-pon-log.o
 
-obj-$(CONFIG_QCOM_AOSS_QMP) += qcom_aoss.o
 
 obj-$(CONFIG_QCOM_CACHE_ALLOCATION) += qcom_cache_allocation.o
 
@@ -160,7 +155,6 @@ obj-$(CONFIG_QCOM_CPU_VENDOR_HOOKS) += qcom_cpu_vendor_hooks.o
 
 obj-$(CONFIG_QCOM_DYNAMIC_RAMOOPS) += qcom_dynamic_ramoops.o
 
-obj-$(CONFIG_QCOM_INLINE_CRYPTO_ENGINE) += qcom_ice.o
 qcom_ice-objs += ice.o
 
 obj-$(CONFIG_QCOM_LOGBUF_BOOTLOG) += qcom_logbuf_boot_log.o
@@ -172,14 +166,12 @@ qcom_lpm_monitor-objs += qcom_lpm_monitor.o qcom_lpm_monitor_service_v01.o
 
 obj-$(CONFIG_QCOM_RAMDUMP) += qcom_ramdump.o
 
-obj-$(CONFIG_QCOM_RPMH) += qcom_rpmh.o
 qcom_rpmh-objs += rpmh-rsc.o rpmh.o
 
 obj-$(CONFIG_MSM_RPM_SMD_DEBUG) += rpm-smd-debug.o
 
 obj-$(CONFIG_QCOM_SOC_WATCHDOG) += qcom_soc_wdt.o
 
-obj-$(CONFIG_QCOM_STATS) += qcom_stats.o
 
 obj-$(CONFIG_QCOM_TLMM_VM_IRQCHIP) += qcom_tlmm_vm_irqchip.o
 
@@ -191,7 +183,6 @@ obj-$(CONFIG_QCOM_WDT_CORE) += qcom_wdt_core.o
 
 obj-$(CONFIG_QCOM_QFPROM_SYS) += qfprom-sys.o
 
-obj-$(CONFIG_QCOM_QMI_HELPERS) += qmi_helpers.o
 qmi_helpers-objs += qmi_encdec.o qmi_interface.o
 
 obj-$(CONFIG_QSEE_IPC_IRQ_BRIDGE) += qsee_ipc_irq_bridge.o
@@ -208,17 +199,13 @@ obj-$(CONFIG_QCOM_SECURE_BUFFER) += secure_buffer.o
 
 obj-$(CONFIG_QCOM_SLC_PERFMON) += slc_perfmon.o
 
-obj-$(CONFIG_QCOM_SMEM) += smem.o
 
 obj-$(CONFIG_QCOM_DBL) += qcom_dbl.o
 
-obj-$(CONFIG_QCOM_SMP2P) += smp2p.o
 
-obj-$(CONFIG_QCOM_SMSM) += smsm.o
 
 obj-$(CONFIG_QCOM_SMP2P_SLEEPSTATE) += smp2p_sleepstate.o
 
-obj-$(CONFIG_QCOM_SOCINFO) += socinfo.o
 
 obj-$(CONFIG_QCOM_SYSMON_SUBSYSTEM_STATS) += sysmon_subsystem_stats.o
 
@@ -272,9 +259,7 @@ obj-$(CONFIG_MSM_SLATECOM_INTERFACE) += slatecom_interface.o
 
 obj-$(CONFIG_MSM_SLATECOM_RPMSG) += slatecom_rpmsg.o
 
-obj-$(CONFIG_QCOM_PBS) += qcom-pbs.o
 
 obj-$(CONFIG_MSM_BAM_DMUX) += bam_dmux.o
 
-obj-$(CONFIG_QCOM_POWER_MODE) += power_mode.o
 

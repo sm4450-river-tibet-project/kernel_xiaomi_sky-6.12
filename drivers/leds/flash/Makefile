@@ -16,5 +16,4 @@ obj-$(CONFIG_LEDS_SY7802)	+= leds-sy7802.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_LEDS_QCOM_FLASH) += leds-qcom-flash.o
 

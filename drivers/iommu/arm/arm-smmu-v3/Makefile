@@ -26,7 +26,6 @@ ccflags-y += -I$(src)
 ccflags-y += -I$(src)/pkvm
 ccflags-y += -I$(src)/../arm-smmu/
 
-obj-$(CONFIG_ARM_SMMU_V3) += arm_smmu_v3.o
 arm_smmu_v3-objs += arm-smmu-v3.o arm-smmu-v3-common-lib.o arm-smmu-v3-common.o arm-smmu-v3-qcom-pm.o
 arm_smmu_v3-$(CONFIG_ARM_SMMU_V3_QCOM_VIRTIO) += arm-smmu-v3-qcom-virtio.o
 

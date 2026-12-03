@@ -27,7 +27,6 @@ obj-$(CONFIG_KEYSTONE_USB_PHY)		+= phy-keystone.o
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
 ccflags-y += -I$(src)
 
-obj-$(CONFIG_NOP_USB_XCEIV) += phy-generic.o
 
 obj-$(CONFIG_USB_M31_MSM_EUSB2_PHY) += phy-msm-m31-eusb2.o
 

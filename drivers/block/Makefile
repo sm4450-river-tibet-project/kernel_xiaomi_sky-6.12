@@ -45,7 +45,6 @@ obj-$(CONFIG_BLK_DEV_UBLK)			+= ublk_drv.o
 swim_mod-y	:= swim.o swim_asm.o
 
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
-ccflags-y += -I$(src)
 
 # Subdirectories
 

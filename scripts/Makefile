@@ -62,8 +62,5 @@ subdir-$(CONFIG_SECURITY_IPE) += ipe
 subdir-	+= basic dtc gdb kconfig mod
 
 # --- CLO soc-repo overlay additions (restored by fix_kbuild.py) ---
-subdir-$(CONFIG_GCC_PLUGINS) += gcc-plugins
 subdir-$(CONFIG_MODVERSIONS) += genksyms
-subdir-$(CONFIG_SECURITY_SELINUX) += selinux
-subdir-$(CONFIG_SECURITY_IPE) += ipe
 

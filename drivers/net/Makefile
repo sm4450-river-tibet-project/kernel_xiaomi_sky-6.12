@@ -102,6 +102,5 @@ obj-$(CONFIG_DP83867_PHY) += phy/dp83867.o
 obj-$(CONFIG_FAILOVER) += failover.o
 failover-objs += ../../net/core/failover.o
 
-obj-$(CONFIG_VIRTIO_NET) += virtio_net.o
 virtio_net-objs += virtio_net_fixed.o
 

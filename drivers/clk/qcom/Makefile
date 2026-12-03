@@ -175,7 +175,6 @@ obj-$(CONFIG_CLK_X1P42100_GPUCC) += gpucc-x1p42100.o
 
 obj-$(CONFIG_COMMON_CLK_QCOM) += clk-dummy.o
 
-obj-$(CONFIG_COMMON_CLK_QCOM) += clk-qcom.o
 clk-qcom-objs += clk-alpha-pll.o clk-branch.o clk-debug.o clk-hfpll.o clk-opp.o clk-pll.o clk-pm.o clk-rcg.o clk-rcg2.o clk-regmap-divider.o clk-regmap-mux-div.o clk-regmap-mux.o clk-regmap-phy-mux.o clk-regmap.o common.o reset.o vdd-class.o
 clk-qcom-$(CONFIG_KRAIT_CLOCKS) += clk-krait.o
 clk-qcom-$(CONFIG_QCOM_GDSC) += gdsc.o gdsc-debug.o
