@@ -5,7 +5,6 @@
 
 obj-$(CONFIG_QCOM_SCM)		+= qcom-scm.o
 qcom-scm-objs += qcom_scm.o qcom_scm-smc.o qcom_scm-legacy.o
-obj-$(CONFIG_QCOM_TZMEM)	+= qcom_tzmem.o
 obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
 obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
 
@@ -17,7 +16,6 @@ obj-y += pkvm-secure-memory-manager/
 obj-y += pkvm-smc-filter/
 obj-y += si_core/
 
-qcom-scm-objs += qcom_scm-legacy.o qcom_scm-smc.o qcom_scm.o
 qcom-scm-$(CONFIG_QTEE_SHM_BRIDGE) += qtee_shmbridge.o
 qcom-scm-$(CONFIG_MSM_HAB) += qcom_scm_hab.o
 qcom-scm-$(CONFIG_QCOM_TZMEM) += qcom_tzmem.o
