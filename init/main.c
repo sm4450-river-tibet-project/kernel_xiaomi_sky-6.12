@@ -1093,6 +1093,7 @@ void start_kernel(void)
 	bringup_mark(0x00ff0080);	/* after local_irq_enable */
 
 	kmem_cache_init_late();
+	bringup_mark(0x00ff80ff);	/* after kmem_cache_init_late */
 
 	/*
 	 * HACK ALERT! This is early. We're enabling the console before
