@@ -106,6 +106,9 @@ static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
 	if (twopass) {
 		if (IS_ENABLED(CONFIG_RELOCATABLE))
 			relocate_kernel(kaslr_offset);
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+		lpaint(0x00404040);	/* T1 relocated */
+#endif
 
 		if (enable_scs) {
 			scs_patch(__eh_frame_start + va_offset,
@@ -126,6 +129,9 @@ static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
 		isb();
 		__tlbi(vmalle1);
 		isb();
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+		lpaint(0x00a04000);	/* T2 text unmapped */
+#endif
 
 		/*
 		 * Remap these segments with different permissions
@@ -135,11 +141,17 @@ static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
 			    text_prot, true, root_level);
 		map_segment(init_pg_dir, NULL, va_offset, __inittext_begin,
 			    __inittext_end, text_prot, false, root_level);
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+		lpaint(0x00006080);	/* T3 text remapped rox */
+#endif
 	}
 
 	/* Copy the root page table to its final location */
 	memcpy((void *)swapper_pg_dir + va_offset, init_pg_dir, PAGE_SIZE);
 	dsb(ishst);
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+		lpaint(0x00600060);	/* T4 swapper root copied */
+#endif
 	idmap_cpu_replace_ttbr1(swapper_pg_dir);
 }
 
