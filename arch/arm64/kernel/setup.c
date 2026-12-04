@@ -325,13 +325,18 @@ void __init bringup_paint(u32 color)
 	 * make the kernel look stuck at the previous colour. */
 	if (!strstr(boot_command_line, "bringup_paint"))
 		return;
+	/*
+	 * MEMREMAP_WC is rejected outright on RAM (only WB is allowed for
+	 * RAM), which silently disabled every post-setup_arch mark. WB returns
+	 * the linear alias, so clean the lines to DRAM by hand afterwards.
+	 */
 	if (!bringup_fb)
-		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
+		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WB);
 	if (!bringup_fb)
 		return;
 	memset32(bringup_fb, color, BRINGUP_SZ / 4);
-	/* WC mapping: order the stores before the WDT can fire */
-	mb();
+	dcache_clean_inval_poc((unsigned long)bringup_fb,
+			       (unsigned long)bringup_fb + BRINGUP_SZ);
 }
 
 static bool __init bringup_paint_on(void)
