@@ -18,6 +18,8 @@
 #include <linux/proc_fs.h>
 #include <linux/binfmts.h>
 #include <linux/kernel.h>
+
+extern void bringup_paint(u32 color);
 #include <linux/syscalls.h>
 #include <linux/stackprotector.h>
 #include <linux/string.h>
@@ -1132,6 +1134,9 @@ void start_kernel(void)
 	kcsan_init();
 
 	/* Do the rest non-__init'ed, we're now alive */
+	if (strstr(boot_command_line, "bringup_paint"))
+		bringup_paint(0x00ff0000);
+
 	rest_init();
 
 	/*
@@ -1608,6 +1613,9 @@ static noinline void __init kernel_init_freeable(void)
 	page_alloc_init_late();
 
 	do_basic_setup();
+
+	if (strstr(boot_command_line, "bringup_paint"))
+		bringup_paint(0x00ffffff);
 
 	kunit_run_all_tests();
 

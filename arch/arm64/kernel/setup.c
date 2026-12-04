@@ -32,11 +32,13 @@
 #include <linux/sched/task.h>
 #include <linux/scs.h>
 #include <linux/mm.h>
+#include <linux/string.h>
 
 #include <asm/acpi.h>
 #include <asm/fixmap.h>
 #include <asm/cpu.h>
 #include <asm/cputype.h>
+#include <asm/cacheflush.h>
 #include <asm/daifflags.h>
 #include <asm/elf.h>
 #include <asm/cpufeature.h>
@@ -279,6 +281,29 @@ u64 cpu_logical_map(unsigned int cpu)
 	return __cpu_logical_map[cpu];
 }
 
+
+/*
+ * Bring-up ladder: paint the bootloader splash buffer a solid colour so the
+ * last stage reached is readable on the panel without a console or adb.
+ * Gated on the "bringup_paint" cmdline token; inert otherwise.
+ */
+void __init bringup_paint(u32 color)
+{
+	phys_addr_t base = 0xb8000000ULL;
+	size_t size = 0x2b00000ULL;
+	u32 *p = (u32 *)__va(base);
+	size_t i;
+
+	for (i = 0; i < size / sizeof(u32); i++)
+		p[i] = color;
+	dcache_clean_inval_poc((unsigned long)p, (unsigned long)p + size);
+}
+
+static bool __init bringup_paint_on(void)
+{
+	return strstr(boot_command_line, "bringup_paint") != NULL;
+}
+
 void __init __no_sanitize_address setup_arch(char **cmdline_p)
 {
 	setup_initial_init_mm(_text, _etext, _edata, _end);
@@ -334,6 +359,9 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	paging_init();
 
+	if (bringup_paint_on())
+		bringup_paint(0x0000ff00);
+
 	acpi_table_upgrade();
 
 	/* Parse the ACPI tables for possible boot-time configuration */
@@ -374,6 +402,8 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 			"This indicates a broken bootloader or old kernel\n",
 			boot_args[1], boot_args[2], boot_args[3]);
 	}
+	if (bringup_paint_on())
+		bringup_paint(0x000000ff);
 }
 
 static inline bool cpu_can_disable(unsigned int cpu)
