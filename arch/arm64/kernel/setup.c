@@ -327,8 +327,18 @@ void __init bringup_paint(u32 color)
 	 * fixmap remap (non-cacheable, no flush needed). setup_arch therefore
 	 * no longer calls early_ioremap_reset().
 	 */
+	if (!bringup_fb)
+		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
+	if (bringup_fb) {
+		memset32(bringup_fb, color, BRINGUP_SZ / 4);
+		mb();
+		return;
+	}
+	/* fall back to the fixmap sink if the region is still mapped as RAM */
 	bringup_paint_early(color);
 }
+
+static void *bringup_fb __initdata;
 
 static bool __init bringup_paint_on(void)
 {
