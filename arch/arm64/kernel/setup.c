@@ -35,6 +35,7 @@
 #include <linux/string.h>
 #include <linux/sizes.h>
 #include <asm/early_ioremap.h>
+#include <asm/pgtable.h>
 #include <asm/cacheflush.h>
 
 #include <asm/acpi.h>
@@ -300,7 +301,7 @@ static void __init bringup_paint_early(u32 color)
 	/* fixmap-backed: usable before the linear map exists */
 	while (left) {
 		size_t n = min_t(size_t, left, SZ_64K);
-		void *v = early_memremap(pa, n);
+		void *v = early_memremap_prot(pa, n, PROT_NORMAL_NC);
 
 		if (v) {
 			memset32(v, color, n / 4);
@@ -309,6 +310,8 @@ static void __init bringup_paint_early(u32 color)
 		pa += n;
 		left -= n;
 	}
+	/* NC writes: just make sure they have reached DRAM for the display */
+	asm volatile("dsb st" ::: "memory");
 }
 
 void __init bringup_paint(u32 color);

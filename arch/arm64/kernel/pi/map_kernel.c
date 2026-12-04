@@ -207,9 +207,10 @@ static void __init map_splash(void)
 	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
 	u64 ptep = (u64)ptes;
 
+	/* Non-cacheable: plain stores then reach DRAM without any cache ops */
 	map_range(&ptep, 0xb8000000, 0xb8000000 + SZ_4M, 0xb8000000,
-		  PAGE_KERNEL, IDMAP_ROOT_LEVEL, (pte_t *)init_idmap_pg_dir,
-		  false, 0);
+		  __pgprot(PROT_NORMAL_NC), IDMAP_ROOT_LEVEL,
+		  (pte_t *)init_idmap_pg_dir, false, 0);
 	dsb(ishst);
 }
 #endif
@@ -231,9 +232,7 @@ static void __init lpaint(u32 color)
 	for (i = 0; i < LPAINT_SZ / sizeof(u32); i++)
 		p[i] = color;
 
-	for (i = 0; i < LPAINT_SZ; i += 64)
-		asm volatile("dc cvac, %0" :: "r"(LPAINT_PA + i) : "memory");
-	asm volatile("dsb ish" ::: "memory");
+	asm volatile("dsb st" ::: "memory");
 }
 #else
 static inline void lpaint(u32 color) { }
