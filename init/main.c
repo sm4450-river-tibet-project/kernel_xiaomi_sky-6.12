@@ -18,6 +18,7 @@
 #include <linux/proc_fs.h>
 #include <linux/binfmts.h>
 #include <linux/kernel.h>
+#include <linux/arm-smccc.h>
 
 extern void bringup_paint(u32 color);
 #include <linux/syscalls.h>
@@ -933,6 +934,18 @@ void start_kernel(void)
 	char *command_line;
 	char *after_dashes;
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/*
+	 * Third rung: reboot via a raw PSCI SYSTEM_RESET. No console and no
+	 * restart handler exist this early, but EL3 PSCI is always resident,
+	 * so a reboot here proves control reached C code.
+	 */
+	{
+		struct arm_smccc_res res;
+
+		arm_smccc_smc(0x84000009, 0, 0, 0, 0, 0, 0, 0, &res);
+	}
+#endif
 	set_task_stack_end_magic(&init_task);
 	smp_setup_processor_id();
 	debug_objects_early_init();

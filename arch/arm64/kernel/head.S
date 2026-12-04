@@ -532,6 +532,15 @@ SYM_FUNC_START_LOCAL(__no_granule_support)
 SYM_FUNC_END(__no_granule_support)
 
 SYM_FUNC_START_LOCAL(__primary_switch)
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/* Second rung: page tables are built, the MMU is still off. */
+	movz	x9, #0xb800, lsl #16
+	mov	w10, #0xffff
+	mov	x11, #0x40000
+2:	str	w10, [x9], #4
+	subs	x11, x11, #1
+	b.ne	2b
+#endif
 	adrp	x1, reserved_pg_dir
 	adrp	x2, init_idmap_pg_dir
 	bl	__enable_mmu
