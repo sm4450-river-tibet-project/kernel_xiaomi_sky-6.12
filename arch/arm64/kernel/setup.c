@@ -317,26 +317,17 @@ static void __init bringup_paint_early(u32 color)
 
 void __init bringup_paint(u32 color);
 
-static void *bringup_fb __initdata;
-
 void __init bringup_paint(u32 color)
 {
-	/* Map once: a failed remap later would silently skip the paint and
-	 * make the kernel look stuck at the previous colour. */
 	if (!strstr(boot_command_line, "bringup_paint"))
 		return;
 	/*
-	 * MEMREMAP_WC is rejected outright on RAM (only WB is allowed for
-	 * RAM), which silently disabled every post-setup_arch mark. WB returns
-	 * the linear alias, so clean the lines to DRAM by hand afterwards.
+	 * The splash region is reserved RAM: memremap()/ioremap_cache() both
+	 * refuse it, so the only sink that reaches the panel is the early
+	 * fixmap remap (non-cacheable, no flush needed). setup_arch therefore
+	 * no longer calls early_ioremap_reset().
 	 */
-	if (!bringup_fb)
-		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WB);
-	if (!bringup_fb)
-		return;
-	memset32(bringup_fb, color, BRINGUP_SZ / 4);
-	dcache_clean_inval_poc((unsigned long)bringup_fb,
-			       (unsigned long)bringup_fb + BRINGUP_SZ);
+	bringup_paint_early(color);
 }
 
 static bool __init bringup_paint_on(void)
@@ -424,7 +415,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	request_standard_resources();
 
 	BRINGUP_COLOR(0x000000ff);	/* blue: setup_arch done */
-	early_ioremap_reset();
+	/* bring-up: keep the early fixmap alive so paint still works */
 
 	if (acpi_disabled)
 		psci_dt_init();
