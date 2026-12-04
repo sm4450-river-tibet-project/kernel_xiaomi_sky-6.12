@@ -37,6 +37,8 @@
 #include <asm/early_ioremap.h>
 #include <asm/pgtable.h>
 #include <linux/io.h>
+
+static void *bringup_fb __initdata;
 #include <asm/cacheflush.h>
 
 #include <asm/acpi.h>
@@ -337,8 +339,6 @@ void __init bringup_paint(u32 color)
 	/* fall back to the fixmap sink if the region is still mapped as RAM */
 	bringup_paint_early(color);
 }
-
-static void *bringup_fb __initdata;
 
 static bool __init bringup_paint_on(void)
 {
