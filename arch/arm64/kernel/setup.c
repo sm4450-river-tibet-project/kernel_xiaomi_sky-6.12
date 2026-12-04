@@ -317,14 +317,19 @@ static void __init bringup_paint_early(u32 color)
 
 void __init bringup_paint(u32 color);
 
+static void *bringup_fb __initdata;
+
 void __init bringup_paint(u32 color)
 {
-	void *p = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
-
-	if (!p)
+	/* Map once: a failed remap later would silently skip the paint and
+	 * make the kernel look stuck at the previous colour. */
+	if (!bringup_fb)
+		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
+	if (!bringup_fb)
 		return;
-	memset32(p, color, BRINGUP_SZ / 4);
-	memunmap(p);
+	memset32(bringup_fb, color, BRINGUP_SZ / 4);
+	/* WC mapping: order the stores before the WDT can fire */
+	mb();
 }
 
 static bool __init bringup_paint_on(void)
