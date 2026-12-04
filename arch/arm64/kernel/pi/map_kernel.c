@@ -36,6 +36,10 @@ static void __init unmap_segment(pgd_t *pg_dir, u64 va_offset, void *start,
 		    false, root_level);
 }
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+static void __init lpaint(u32 color);
+#endif
+
 static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
 {
 	bool enable_scs = IS_ENABLED(CONFIG_UNWIND_PATCH_PAC_INTO_SCS);
