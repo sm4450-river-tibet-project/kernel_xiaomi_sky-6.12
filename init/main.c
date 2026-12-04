@@ -965,17 +965,23 @@ void start_kernel(void)
 	setup_arch_task_struct_size();
 #endif
 	setup_arch(&command_line);
+	bringup_mark(0x00ff00ff);	/* setup_arch returned */
 	/* Static keys and static calls are needed by LSMs */
 	jump_label_init();
 	static_call_init();
+	bringup_mark(0x00808000);	/* static calls up */
 	early_security_init();
 	setup_boot_config();
 	setup_command_line(command_line);
+	bringup_mark(0x00808080);	/* command line parsed */
 	setup_nr_cpu_ids();
 	setup_per_cpu_areas();
-	smp_prepare_boot_cpu();	/* arch-specific boot-cpu hooks */
+	bringup_mark(0x00008000);	/* per-cpu areas up */
+	smp_prepare_boot_cpu();	bringup_mark(0x00c08040);	/* boot cpu prepared */
+	/* arch-specific boot-cpu hooks */
 	early_numa_node_init();
 	boot_cpu_hotplug_init();
+	bringup_mark(0x004b2000);	/* hotplug init done */
 
 	pr_notice("Kernel command line: %s\n", saved_command_line);
 	/* parameters may set static keys */
@@ -994,12 +1000,14 @@ void start_kernel(void)
 
 	/* Architectural and non-timekeeping rng init, before allocator init */
 	random_init_early(command_line);
+	bringup_mark(0x00dc143c);	/* early rng done */
 
 	/*
 	 * These use large bootmem allocations and must precede
 	 * initalization of page allocator
 	 */
 	setup_log_buf(0);
+	bringup_mark(0x004682b4);	/* log buffer ready */
 	vfs_caches_init_early();
 	sort_main_extable();
 	trap_init();
@@ -1063,7 +1071,7 @@ void start_kernel(void)
 
 	/* This must be after timekeeping is initialized */
 	random_init();
-	bringup_mark(0x00ff00ff);	/* after random_init */
+	bringup_mark(0x0000ff80);	/* after random_init */
 
 	/* These make use of the fully initialized rng */
 	kfence_init();
