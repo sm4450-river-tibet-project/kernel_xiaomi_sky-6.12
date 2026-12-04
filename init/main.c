@@ -928,7 +928,6 @@ static int __init task_struct_vendor_size_setup(char *str)
 early_param("android_arch_task_struct_size", task_struct_vendor_size_setup);
 #endif
 
-asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
 static void __init bringup_mark(u32 color)
 {
@@ -939,6 +938,7 @@ static void __init bringup_mark(u32 color)
 static inline void bringup_mark(u32 color) { }
 #endif
 
+asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
 void start_kernel(void)
 {
 	char *command_line;
