@@ -238,6 +238,55 @@ static void __init lpaint(u32 color)
 static inline void lpaint(u32 color) { }
 #endif
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+/*
+ * Decode the live mapping of a .init.text address by walking the tables the
+ * kernel just installed, and paint the verdict: "not mapped" and "mapped
+ * execute-never" look identical on screen otherwise.
+ */
+static void __init lpaint_pte(void)
+{
+	u64 va = (u64)&start_kernel;
+	u64 *tbl = (u64 *)swapper_pg_dir;
+	u64 d = tbl[(va >> 30) & 0x1ff];
+	u32 colour;
+
+	if (!(d & 1)) {
+		colour = 0x00ff0000;		/* red: PGD invalid */
+		goto out;
+	}
+	tbl = (u64 *)(d & 0x0000fffffffff000ULL);
+	d = tbl[(va >> 21) & 0x1ff];
+	if (!(d & 1)) {
+		colour = 0x0000ff00;		/* green: PMD invalid */
+		goto out;
+	}
+	if (!(d & (1ULL << 10))) {
+		colour = 0x00ff8000;		/* orange: AF clear */
+		goto out;
+	}
+	if (d & 2) {				/* 2 MiB block */
+		colour = (d & (1ULL << 53)) ? 0x00ffff00 : 0x0000ffff;
+		goto out;			/* yellow noexec / cyan exec */
+	}
+	tbl = (u64 *)(d & 0x0000fffffffff000ULL);
+	d = tbl[(va >> 12) & 0x1ff];
+	if (!(d & 1)) {
+		colour = 0x000080ff;		/* sky blue: PTE invalid */
+		goto out;
+	}
+	if (!(d & (1ULL << 10))) {
+		colour = 0x00ff4000;		/* dark orange: AF clear */
+		goto out;
+	}
+	colour = (d & (1ULL << 53)) ? 0x00ff00ff : 0x000000ff;
+out:						/* magenta noexec / blue exec */
+	lpaint(colour);
+}
+#else
+static inline void lpaint_pte(void) { }
+#endif
+
 static void __init map_fdt(u64 fdt)
 {
 	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
@@ -310,5 +359,5 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 
 	va_base = KIMAGE_VADDR + kaslr_offset;
 	map_kernel(kaslr_offset, va_base - pa_base, root_level);
-	lpaint(0x000080ff);	/* D map_kernel done */
+	lpaint_pte();	/* D: decode the mapping of start_kernel */
 }
