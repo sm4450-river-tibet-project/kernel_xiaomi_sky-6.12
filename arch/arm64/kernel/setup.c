@@ -322,6 +322,22 @@ static void __init bringup_paint_early(u32 color)
  * keeps the whole history and the rightmost non-background column names the
  * last stage reached - no need to catch a colour as it flashes past.
  */
+/*
+ * Real sleep using the arch counter: mdelay() before calibrate_delay() uses an
+ * uncalibrated loops_per_jiffy and elapses almost instantly.
+ */
+static void __init bringup_sleep_ms(unsigned int ms)
+{
+	u64 frq, start, now;
+
+	asm volatile("mrs %0, cntfrq_el0" : "=r"(frq));
+	asm volatile("mrs %0, cntvct_el0" : "=r"(start));
+	do {
+		cpu_relax();
+		asm volatile("mrs %0, cntvct_el0" : "=r"(now));
+	} while ((now - start) < (frq / 1000) * ms);
+}
+
 #define BRINGUP_FB_W	1080
 #define BRINGUP_FB_H	2460
 #define BRINGUP_FRAME	(BRINGUP_FB_W * BRINGUP_FB_H * 4)
@@ -358,7 +374,7 @@ void __init bringup_paint(u32 color)
 	}
 	mb();
 	/* leave the bar up long enough to be seen */
-	mdelay(150);
+	bringup_sleep_ms(400);
 }
 
 static bool __init bringup_paint_on(void)
