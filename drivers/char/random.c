@@ -33,6 +33,9 @@
 #include <linux/fcntl.h>
 #include <linux/slab.h>
 #include <linux/random.h>
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+extern void bringup_paint(u32 color);
+#endif
 #include <linux/poll.h>
 #include <linux/init.h>
 #include <linux/fs.h>
@@ -905,12 +908,27 @@ void __init random_init_early(const char *command_line)
  */
 void __init random_init(void)
 {
-	unsigned long entropy = random_get_entropy();
-	ktime_t now = ktime_get_real();
+	unsigned long entropy;
+	ktime_t now;
+
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	bringup_paint(0x00000080);	/* navy: entered random_init */
+#endif
+	entropy = random_get_entropy();
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	bringup_paint(0x00804000);	/* brown: cycle counter read */
+#endif
+	now = ktime_get_real();
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	bringup_paint(0x00008080);	/* teal: ktime_get_real returned */
+#endif
 
 	_mix_pool_bytes(&now, sizeof(now));
 	_mix_pool_bytes(&entropy, sizeof(entropy));
 	add_latent_entropy();
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	bringup_paint(0x00c0c0c0);	/* grey: pool mixed */
+#endif
 
 	/*
 	 * If we were initialized by the cpu or bootloader before jump labels
@@ -924,6 +942,9 @@ void __init random_init(void)
 	if (crng_ready())
 		crng_reseed(NULL);
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	bringup_paint(0x008000ff);	/* violet: crng block done */
+#endif
 	WARN_ON(register_pm_notifier(&pm_notifier));
 
 	WARN(!entropy, "Missing cycle counter and fallback timer; RNG "

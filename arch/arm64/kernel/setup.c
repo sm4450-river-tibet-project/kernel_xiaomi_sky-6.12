@@ -323,6 +323,8 @@ void __init bringup_paint(u32 color)
 {
 	/* Map once: a failed remap later would silently skip the paint and
 	 * make the kernel look stuck at the previous colour. */
+	if (!strstr(boot_command_line, "bringup_paint"))
+		return;
 	if (!bringup_fb)
 		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
 	if (!bringup_fb)
@@ -354,7 +356,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	setup_machine_fdt(__fdt_pointer);
 
-	BRINGUP_COLOR(0x00ff8080);	/* orange: DT verified/parsed */
+	BRINGUP_COLOR(0x00404040);	/* orange: DT verified/parsed */
 
 	/*
 	 * Initialise the static keys early as they may be enabled by the
