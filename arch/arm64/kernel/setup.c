@@ -317,7 +317,7 @@ static void __init bringup_paint_early(u32 color)
 	}
 	/* NC writes: just make sure they have reached DRAM for the display */
 	asm volatile("dsb st" ::: "memory");
-	bringup_sleep_ms(1000);
+	bringup_sleep_ms(200);
 }
 
 /*
@@ -385,7 +385,7 @@ void __init bringup_paint(u32 color)
 	}
 	mb();
 	/* leave the bar up long enough to be seen */
-	bringup_sleep_ms(1000);
+	bringup_sleep_ms(200);
 }
 
 static bool __init bringup_paint_on(void)
