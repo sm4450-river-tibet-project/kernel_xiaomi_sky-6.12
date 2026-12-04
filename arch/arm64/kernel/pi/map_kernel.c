@@ -356,4 +356,8 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 
 	va_base = KIMAGE_VADDR + kaslr_offset;
 	map_kernel(kaslr_offset, va_base - pa_base, root_level);
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/* green = loaded 2 MiB aligned, red = kernel had to relocate itself */
+	lpaint(kaslr_offset ? 0x00ff0000 : 0x0000ff00);
+#endif
 }
