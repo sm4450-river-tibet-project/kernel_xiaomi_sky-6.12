@@ -929,6 +929,16 @@ early_param("android_arch_task_struct_size", task_struct_vendor_size_setup);
 #endif
 
 asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+static void __init bringup_mark(u32 color)
+{
+	if (strstr(boot_command_line, "bringup_paint"))
+		bringup_paint(color);
+}
+#else
+static inline void bringup_mark(u32 color) { }
+#endif
+
 void start_kernel(void)
 {
 	char *command_line;
@@ -994,6 +1004,7 @@ void start_kernel(void)
 	sort_main_extable();
 	trap_init();
 	mm_core_init();
+	bringup_mark(0x00800080);	/* after mm_core_init */
 	poking_init();
 	ftrace_init();
 
@@ -1006,6 +1017,7 @@ void start_kernel(void)
 	 * time - but meanwhile we still have a functioning scheduler.
 	 */
 	sched_init();
+	bringup_mark(0x00ffff00);	/* after sched_init */
 
 	if (WARN(!irqs_disabled(),
 		 "Interrupts were enabled *very* early, fixing it\n"))
@@ -1038,6 +1050,7 @@ void start_kernel(void)
 	/* init some links before init_ISA_irqs() */
 	early_irq_init();
 	init_IRQ();
+	bringup_mark(0x0000ffff);	/* after init_IRQ */
 	tick_init();
 	rcu_init_nohz();
 	init_timers();
@@ -1046,6 +1059,7 @@ void start_kernel(void)
 	softirq_init();
 	timekeeping_init();
 	time_init();
+	bringup_mark(0x00ff8000);	/* after time_init */
 
 	/* This must be after timekeeping is initialized */
 	random_init();
@@ -1061,6 +1075,7 @@ void start_kernel(void)
 
 	early_boot_irqs_disabled = false;
 	local_irq_enable();
+	bringup_mark(0x00ff0080);	/* after local_irq_enable */
 
 	kmem_cache_init_late();
 
@@ -1070,6 +1085,7 @@ void start_kernel(void)
 	 * this. But we do want output early, in case something goes wrong.
 	 */
 	console_init();
+	bringup_mark(0x0080ff00);	/* after console_init */
 	if (panic_later)
 		panic("Too many boot %s vars at `%s'", panic_later,
 		      panic_param);
@@ -1135,8 +1151,7 @@ void start_kernel(void)
 	kcsan_init();
 
 	/* Do the rest non-__init'ed, we're now alive */
-	if (strstr(boot_command_line, "bringup_paint"))
-		bringup_paint(0x00ff0000);	/* red: start_kernel done */
+	bringup_mark(0x00ff0000);	/* red: start_kernel done */
 
 	rest_init();
 
@@ -1615,8 +1630,7 @@ static noinline void __init kernel_init_freeable(void)
 
 	do_basic_setup();
 
-	if (strstr(boot_command_line, "bringup_paint"))
-		bringup_paint(0x00ffffff);	/* white: initcalls done */
+	bringup_mark(0x00ffffff);	/* white: initcalls done */
 
 	kunit_run_all_tests();
 

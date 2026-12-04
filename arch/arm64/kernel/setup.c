@@ -36,6 +36,7 @@
 #include <linux/sizes.h>
 #include <asm/early_ioremap.h>
 #include <asm/pgtable.h>
+#include <linux/io.h>
 #include <asm/cacheflush.h>
 
 #include <asm/acpi.h>
@@ -318,10 +319,12 @@ void __init bringup_paint(u32 color);
 
 void __init bringup_paint(u32 color)
 {
-	u32 *p = (u32 *)__va(BRINGUP_PA);
+	void *p = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
 
+	if (!p)
+		return;
 	memset32(p, color, BRINGUP_SZ / 4);
-	dcache_clean_inval_poc((unsigned long)p, (unsigned long)p + BRINGUP_SZ);
+	memunmap(p);
 }
 
 static bool __init bringup_paint_on(void)
