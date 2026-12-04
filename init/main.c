@@ -1081,7 +1081,7 @@ void start_kernel(void)
 
 	early_boot_irqs_disabled = false;
 	bringup_mark(0x00ffffff);	/* about to enable irqs */
-	local_irq_enable();
+	/* bring-up: local_irq_enable() skipped to test IRQ bring-up */
 	bringup_mark(0x00ff0080);	/* after local_irq_enable */
 
 	kmem_cache_init_late();
