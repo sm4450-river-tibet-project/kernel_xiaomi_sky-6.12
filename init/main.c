@@ -1063,17 +1063,24 @@ void start_kernel(void)
 
 	/* This must be after timekeeping is initialized */
 	random_init();
+	bringup_mark(0x00ff00ff);	/* after random_init */
 
 	/* These make use of the fully initialized rng */
 	kfence_init();
+	bringup_mark(0x00400080);	/* after kfence_init */
 	boot_init_stack_canary();
+	bringup_mark(0x0080ff80);	/* after stack canary */
 
 	perf_event_init();
+	bringup_mark(0x00ff8040);	/* after perf_event_init */
 	profile_init();
+	bringup_mark(0x0040ffff);	/* after profile_init */
 	call_function_init();
+	bringup_mark(0x00ff4000);	/* after call_function_init */
 	WARN(!irqs_disabled(), "Interrupts were enabled early\n");
 
 	early_boot_irqs_disabled = false;
+	bringup_mark(0x00ffffff);	/* about to enable irqs */
 	local_irq_enable();
 	bringup_mark(0x00ff0080);	/* after local_irq_enable */
 
