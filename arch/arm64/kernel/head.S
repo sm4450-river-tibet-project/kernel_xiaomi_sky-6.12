@@ -589,6 +589,12 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 
 	ldr	x8, =__primary_switched
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
+	mov	x19, x8
+	mov	x0, x8
+	bl	__pi_lpaint_pte		/* what does the mapping of x8 look like? */
+	mov	x8, x19
+#endif
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
 	ladder_paint 0x80, 0xff00	/* 5b: jump target loaded */
 #endif
 	adrp	x0, KERNEL_START		// __pa(KERNEL_START)

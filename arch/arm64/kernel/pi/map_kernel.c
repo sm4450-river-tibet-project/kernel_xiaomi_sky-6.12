@@ -7,7 +7,6 @@
 #include <linux/linkage.h>
 #include <linux/types.h>
 #include <linux/sizes.h>
-#include <linux/start_kernel.h>
 #include <linux/string.h>
 
 #include <asm/memory.h>
@@ -245,9 +244,8 @@ static inline void lpaint(u32 color) { }
  * kernel just installed, and paint the verdict: "not mapped" and "mapped
  * execute-never" look identical on screen otherwise.
  */
-static void __init lpaint_pte(void)
+void __init lpaint_pte(u64 va)
 {
-	u64 va = (u64)&start_kernel;
 	u64 *tbl = (u64 *)swapper_pg_dir;
 	u64 d = tbl[(va >> 30) & 0x1ff];
 	u32 colour;
@@ -284,8 +282,6 @@ static void __init lpaint_pte(void)
 out:						/* magenta noexec / blue exec */
 	lpaint(colour);
 }
-#else
-static inline void lpaint_pte(void) { }
 #endif
 
 static void __init map_fdt(u64 fdt)
@@ -360,5 +356,4 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 
 	va_base = KIMAGE_VADDR + kaslr_offset;
 	map_kernel(kaslr_offset, va_base - pa_base, root_level);
-	lpaint_pte();	/* D: decode the mapping of start_kernel */
 }
