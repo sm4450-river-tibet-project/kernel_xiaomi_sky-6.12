@@ -33,12 +33,14 @@
 #include <linux/scs.h>
 #include <linux/mm.h>
 #include <linux/string.h>
+#include <linux/sizes.h>
+#include <asm/early_ioremap.h>
+#include <asm/cacheflush.h>
 
 #include <asm/acpi.h>
 #include <asm/fixmap.h>
 #include <asm/cpu.h>
 #include <asm/cputype.h>
-#include <asm/cacheflush.h>
 #include <asm/daifflags.h>
 #include <asm/elf.h>
 #include <asm/cpufeature.h>
@@ -283,26 +285,47 @@ u64 cpu_logical_map(unsigned int cpu)
 
 
 /*
- * Bring-up ladder: paint the bootloader splash buffer a solid colour so the
- * last stage reached is readable on the panel without a console or adb.
- * Gated on the "bringup_paint" cmdline token; inert otherwise.
+ * Bring-up ladder. The panel is the only output device on this target: no
+ * console, no adb, no surviving ramoops. The bootloader splash buffer is
+ * still being scanned out by MDSS, so painting it a solid colour makes the
+ * last boot stage reached readable on screen. Gated on "bringup_paint".
  */
+#define BRINGUP_PA	0xb8000000ULL
+#define BRINGUP_SZ	0x2b00000UL
+
+static void __init bringup_paint_early(u32 color)
+{
+	phys_addr_t pa = BRINGUP_PA;
+	size_t left = BRINGUP_SZ;
+
+	/* fixmap-backed: usable before the linear map exists */
+	while (left) {
+		size_t n = min_t(size_t, left, SZ_64K);
+		void *v = early_memremap(pa, n);
+
+		if (v) {
+			memset32(v, color, n / 4);
+			early_memunmap(v, n);
+		}
+		pa += n;
+		left -= n;
+	}
+}
+
 void __init bringup_paint(u32 color)
 {
-	phys_addr_t base = 0xb8000000ULL;
-	size_t size = 0x2b00000ULL;
-	u32 *p = (u32 *)__va(base);
-	size_t i;
+	u32 *p = (u32 *)__va(BRINGUP_PA);
 
-	for (i = 0; i < size / sizeof(u32); i++)
-		p[i] = color;
-	dcache_clean_inval_poc((unsigned long)p, (unsigned long)p + size);
+	memset32(p, color, BRINGUP_SZ / 4);
+	dcache_clean_inval_poc((unsigned long)p, (unsigned long)p + BRINGUP_SZ);
 }
 
 static bool __init bringup_paint_on(void)
 {
 	return strstr(boot_command_line, "bringup_paint") != NULL;
 }
+
+#define BRINGUP_COLOR(c)	do { if (bringup_paint_on()) bringup_paint_early(c); } while (0)
 
 void __init __no_sanitize_address setup_arch(char **cmdline_p)
 {
@@ -315,7 +338,11 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	early_fixmap_init();
 	early_ioremap_init();
 
+	BRINGUP_COLOR(0x00ffff00);	/* yellow: fixmap+ioremap ok */
+
 	setup_machine_fdt(__fdt_pointer);
+
+	BRINGUP_COLOR(0x00ff00ff);	/* magenta: DT parsed */
 
 	/*
 	 * Initialise the static keys early as they may be enabled by the
@@ -357,10 +384,12 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	arm64_memblock_init();
 
+	BRINGUP_COLOR(0x0000ffff);	/* cyan: memblock ok */
+
 	paging_init();
 
 	if (bringup_paint_on())
-		bringup_paint(0x0000ff00);
+		bringup_paint(0x0000ff00);	/* green: MMU + linear map */
 
 	acpi_table_upgrade();
 
@@ -403,7 +432,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 			boot_args[1], boot_args[2], boot_args[3]);
 	}
 	if (bringup_paint_on())
-		bringup_paint(0x000000ff);
+		bringup_paint(0x000000ff);	/* blue: setup_arch done */
 }
 
 static inline bool cpu_can_disable(unsigned int cpu)

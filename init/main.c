@@ -1135,7 +1135,7 @@ void start_kernel(void)
 
 	/* Do the rest non-__init'ed, we're now alive */
 	if (strstr(boot_command_line, "bringup_paint"))
-		bringup_paint(0x00ff0000);
+		bringup_paint(0x00ff0000);	/* red: start_kernel done */
 
 	rest_init();
 
@@ -1615,7 +1615,7 @@ static noinline void __init kernel_init_freeable(void)
 	do_basic_setup();
 
 	if (strstr(boot_command_line, "bringup_paint"))
-		bringup_paint(0x00ffffff);
+		bringup_paint(0x00ffffff);	/* white: initcalls done */
 
 	kunit_run_all_tests();
 
