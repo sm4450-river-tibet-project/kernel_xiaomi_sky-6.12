@@ -284,6 +284,8 @@ u64 cpu_logical_map(unsigned int cpu)
 }
 
 
+void __init bringup_paint(u32 color);
+
 /*
  * Bring-up ladder. The panel is the only output device on this target: no
  * console, no adb, no surviving ramoops. The bootloader splash buffer is
