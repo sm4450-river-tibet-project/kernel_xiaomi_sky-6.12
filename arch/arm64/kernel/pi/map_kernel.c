@@ -197,6 +197,23 @@ static void __init remap_idmap_for_lpa2(void)
 	memset(init_pg_dir, 0, (u64)init_pg_end - (u64)init_pg_dir);
 }
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+/*
+ * Identity-map the bootloader splash buffer so the bring-up ladder can paint
+ * the panel with the MMU already on and without any linear mapping.
+ */
+static void __init map_splash(void)
+{
+	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
+	u64 ptep = (u64)ptes;
+
+	map_range(&ptep, 0xb8000000, 0xb8000000 + SZ_4M, 0xb8000000,
+		  PAGE_KERNEL, IDMAP_ROOT_LEVEL, (pte_t *)init_idmap_pg_dir,
+		  false, 0);
+	dsb(ishst);
+}
+#endif
+
 static void __init map_fdt(u64 fdt)
 {
 	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
@@ -223,6 +240,10 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 	int chosen;
 
 	map_fdt((u64)fdt);
+
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	map_splash();
+#endif
 
 	/* Clear BSS and the initial page tables */
 	memset(__bss_start, 0, (u64)init_pg_end - (u64)__bss_start);

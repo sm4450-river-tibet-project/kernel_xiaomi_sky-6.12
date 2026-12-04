@@ -228,6 +228,15 @@ SYM_CODE_END(preserve_boot_args)
  *   x0 = __pa(KERNEL_START)
  */
 SYM_FUNC_START_LOCAL(__primary_switched)
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/* Rung 3: MMU on, initial idmap active, splash buffer identity-mapped. */
+	movz	x9, #0xb800, lsl #16
+	movz	w10, #0xff40, lsl #16
+	mov	x11, #0x40000
+3:	str	w10, [x9], #4
+	subs	x11, x11, #1
+	b.ne	3b
+#endif
 	adr_l	x4, init_task
 	init_cpu_task x4, x5, x6
 
@@ -253,6 +262,16 @@ SYM_FUNC_START_LOCAL(__primary_switched)
 	mov	x0, x20
 	bl	finalise_el2			// Prefer VHE if possible
 	ldp	x29, x30, [sp], #16
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/* Rung 4: everything but start_kernel itself is done. */
+	movz	x9, #0xb800, lsl #16
+	movz	w10, #0x40, lsl #16
+	movk	w10, #0xff
+	mov	x11, #0x40000
+4:	str	w10, [x9], #4
+	subs	x11, x11, #1
+	b.ne	4b
+#endif
 	bl	start_kernel
 	ASM_BUG()
 SYM_FUNC_END(__primary_switched)
