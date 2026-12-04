@@ -214,6 +214,31 @@ static void __init map_splash(void)
 }
 #endif
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+#define LPAINT_PA	0xb8000000UL
+#define LPAINT_SZ	SZ_4M
+
+/*
+ * Paint the splash buffer through the idmap. The mapping is cacheable and
+ * this code is symbol-prefixed (__pi_) so it cannot call the normal cache
+ * helpers: clean the lines by hand and push them to DRAM so MDSS sees them.
+ */
+static void __init lpaint(u32 color)
+{
+	volatile u32 *p = (volatile u32 *)LPAINT_PA;
+	unsigned int i;
+
+	for (i = 0; i < LPAINT_SZ / sizeof(u32); i++)
+		p[i] = color;
+
+	for (i = 0; i < LPAINT_SZ; i += 64)
+		asm volatile("dc cvac, %0" :: "r"(LPAINT_PA + i) : "memory");
+	asm volatile("dsb ish" ::: "memory");
+}
+#else
+static inline void lpaint(u32 color) { }
+#endif
+
 static void __init map_fdt(u64 fdt)
 {
 	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
@@ -243,14 +268,17 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
 	map_splash();
+	lpaint(0x0080ff80);	/* A idmap+splash mapped */
 #endif
 
 	/* Clear BSS and the initial page tables */
 	memset(__bss_start, 0, (u64)init_pg_end - (u64)__bss_start);
+	lpaint(0x00800080);	/* B bss cleared */
 
 	/* Parse the command line for CPU feature overrides */
 	chosen = fdt_path_offset(fdt, chosen_str);
 	init_feature_override(boot_status, fdt, chosen);
+	lpaint(0x00ffff80);	/* C feature override done */
 
 	if (IS_ENABLED(CONFIG_ARM64_64K_PAGES) && !cpu_has_lva()) {
 		va_bits = VA_BITS_MIN;
@@ -283,4 +311,5 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 
 	va_base = KIMAGE_VADDR + kaslr_offset;
 	map_kernel(kaslr_offset, va_base - pa_base, root_level);
+	lpaint(0x000080ff);	/* D map_kernel done */
 }
