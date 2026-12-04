@@ -296,6 +296,8 @@ u64 cpu_logical_map(unsigned int cpu)
 #define BRINGUP_PA	0xb8000000ULL
 #define BRINGUP_SZ	0x2b00000UL
 
+static void __init bringup_sleep_ms(unsigned int ms);
+
 static void __init bringup_paint_early(u32 color)
 {
 	phys_addr_t pa = BRINGUP_PA;
@@ -315,6 +317,7 @@ static void __init bringup_paint_early(u32 color)
 	}
 	/* NC writes: just make sure they have reached DRAM for the display */
 	asm volatile("dsb st" ::: "memory");
+	bringup_sleep_ms(1000);
 }
 
 /*
