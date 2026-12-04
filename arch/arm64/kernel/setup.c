@@ -328,14 +328,22 @@ static void __init bringup_paint_early(u32 color)
  */
 static void __init bringup_sleep_ms(unsigned int ms)
 {
-	u64 frq, start, now;
+	u64 frq, start, now, target;
 
 	asm volatile("mrs %0, cntfrq_el0" : "=r"(frq));
-	asm volatile("mrs %0, cntvct_el0" : "=r"(start));
-	do {
-		cpu_relax();
-		asm volatile("mrs %0, cntvct_el0" : "=r"(now));
-	} while ((now - start) < (frq / 1000) * ms);
+	/* CNTFRQ can read as 0 or junk on some firmware: only trust sane values */
+	if (frq >= 1000000ULL && frq <= 500000000ULL) {
+		target = (frq / 1000ULL) * ms;
+		asm volatile("mrs %0, cntvct_el0" : "=r"(start));
+		do {
+			cpu_relax();
+			asm volatile("mrs %0, cntvct_el0" : "=r"(now));
+		} while ((now - start) < target);
+	} else {
+		/* no usable counter frequency: burn CPU instead */
+		for (u64 i = 0; i < (u64)ms * 400000ULL; i++)
+			cpu_relax();
+	}
 }
 
 #define BRINGUP_FB_W	1080
@@ -374,7 +382,7 @@ void __init bringup_paint(u32 color)
 	}
 	mb();
 	/* leave the bar up long enough to be seen */
-	bringup_sleep_ms(400);
+	bringup_sleep_ms(1000);
 }
 
 static bool __init bringup_paint_on(void)
