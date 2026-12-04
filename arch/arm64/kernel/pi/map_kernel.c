@@ -39,7 +39,12 @@ static void __init unmap_segment(pgd_t *pg_dir, u64 va_offset, void *start,
 static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
 {
 	bool enable_scs = IS_ENABLED(CONFIG_UNWIND_PATCH_PAC_INTO_SCS);
-	bool twopass = IS_ENABLED(CONFIG_RELOCATABLE);
+	/*
+	 * Text only needs to be writable up front when the kernel is going to
+	 * relocate itself or have its prologues patched; with no KASLR offset and
+	 * no SCS patching, map it read-only-executable in a single pass.
+	 */
+	bool twopass = IS_ENABLED(CONFIG_RELOCATABLE) && kaslr_offset;
 	u64 pgdp = (u64)init_pg_dir + PAGE_SIZE;
 	pgprot_t text_prot = PAGE_KERNEL_ROX;
 	pgprot_t data_prot = PAGE_KERNEL;
@@ -355,9 +360,9 @@ asmlinkage void __init early_map_kernel(u64 boot_status, void *fdt)
 		remap_idmap_for_lpa2();
 
 	va_base = KIMAGE_VADDR + kaslr_offset;
-	map_kernel(kaslr_offset, va_base - pa_base, root_level);
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
-	/* green = loaded 2 MiB aligned, red = kernel had to relocate itself */
+	/* green = loaded 2 MiB aligned, red = kernel will relocate itself */
 	lpaint(kaslr_offset ? 0x00ff0000 : 0x0000ff00);
 #endif
+	map_kernel(kaslr_offset, va_base - pa_base, root_level);
 }
