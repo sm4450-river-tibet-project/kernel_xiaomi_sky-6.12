@@ -7,6 +7,7 @@
 #include <linux/linkage.h>
 #include <linux/types.h>
 #include <linux/sizes.h>
+#include <linux/start_kernel.h>
 #include <linux/string.h>
 
 #include <asm/memory.h>
