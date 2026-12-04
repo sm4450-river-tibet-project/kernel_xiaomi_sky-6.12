@@ -283,9 +283,6 @@ u64 cpu_logical_map(unsigned int cpu)
 	return __cpu_logical_map[cpu];
 }
 
-
-void __init bringup_paint(u32 color);
-
 /*
  * Bring-up ladder. The panel is the only output device on this target: no
  * console, no adb, no surviving ramoops. The bootloader splash buffer is
@@ -314,6 +311,8 @@ static void __init bringup_paint_early(u32 color)
 	}
 }
 
+void __init bringup_paint(u32 color);
+
 void __init bringup_paint(u32 color)
 {
 	u32 *p = (u32 *)__va(BRINGUP_PA);
@@ -340,11 +339,11 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	early_fixmap_init();
 	early_ioremap_init();
 
-	BRINGUP_COLOR(0x00ffff00);	/* yellow: fixmap+ioremap ok */
+	BRINGUP_COLOR(0x00ffff00);	/* yellow: C runs, fixmap+ioremap ok */
 
 	setup_machine_fdt(__fdt_pointer);
 
-	BRINGUP_COLOR(0x00ff00ff);	/* magenta: DT parsed */
+	BRINGUP_COLOR(0x00ff8000);	/* orange: DT verified/parsed */
 
 	/*
 	 * Initialise the static keys early as they may be enabled by the
@@ -386,12 +385,11 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	arm64_memblock_init();
 
-	BRINGUP_COLOR(0x0000ffff);	/* cyan: memblock ok */
+	BRINGUP_COLOR(0x008000ff);	/* violet: memblock ok */
 
 	paging_init();
 
-	if (bringup_paint_on())
-		bringup_paint(0x0000ff00);	/* green: MMU + linear map */
+	BRINGUP_COLOR(0x0000ff00);	/* green: MMU + linear map */
 
 	acpi_table_upgrade();
 
@@ -407,6 +405,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	request_standard_resources();
 
+	BRINGUP_COLOR(0x000000ff);	/* blue: setup_arch done */
 	early_ioremap_reset();
 
 	if (acpi_disabled)
@@ -433,8 +432,6 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 			"This indicates a broken bootloader or old kernel\n",
 			boot_args[1], boot_args[2], boot_args[3]);
 	}
-	if (bringup_paint_on())
-		bringup_paint(0x000000ff);	/* blue: setup_arch done */
 }
 
 static inline bool cpu_can_disable(unsigned int cpu)

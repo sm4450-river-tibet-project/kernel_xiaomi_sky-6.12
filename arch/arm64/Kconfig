@@ -457,6 +457,16 @@ config AMPERE_ERRATUM_AC03_CPU_38
 config ARM64_WORKAROUND_CLEAN_CACHE
 	bool
 
+config ARM64_BRINGUP_LADDER
+	bool "Paint the bootloader splash buffer at each boot stage"
+	depends on ARM64
+	help
+	  Bring-up aid for boards whose panel is the only output device.
+	  Writes a solid colour into the framebuffer the bootloader left on
+	  screen, so the last boot stage reached is visible without a console
+	  or adb. The C stages are additionally gated at runtime on the
+	  "bringup_paint" command line token.
+
 config ARM64_ERRATUM_826319
 	bool "Cortex-A53: 826319: System might deadlock if a write cannot complete until read data is accepted"
 	default y

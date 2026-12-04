@@ -82,6 +82,19 @@
 	 *  x21        primary_entry() .. start_kernel()        FDT pointer passed at boot in x0
 	 */
 SYM_CODE_START(primary_entry)
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/*
+	 * First rung: the MMU is still off, so this store goes straight to the
+	 * bootloader's splash buffer and proves this kernel is executing at all.
+	 */
+	movz	x9, #0xb800, lsl #16
+	mov	w10, #0xff
+	movk	w10, #0xff, lsl #16
+	mov	x11, #0x40000
+1:	str	w10, [x9], #4
+	subs	x11, x11, #1
+	b.ne	1b
+#endif
 	bl	record_mmu_state
 	bl	preserve_boot_args
 
