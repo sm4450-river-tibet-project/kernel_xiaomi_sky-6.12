@@ -317,27 +317,48 @@ static void __init bringup_paint_early(u32 color)
 	asm volatile("dsb st" ::: "memory");
 }
 
-void __init bringup_paint(u32 color);
+/*
+ * Progress bar instead of a flood fill: mark N paints column N, so the panel
+ * keeps the whole history and the rightmost non-background column names the
+ * last stage reached - no need to catch a colour as it flashes past.
+ */
+#define BRINGUP_FB_W	1080
+#define BRINGUP_FB_H	2460
+#define BRINGUP_FRAME	(BRINGUP_FB_W * BRINGUP_FB_H * 4)
+#define BRINGUP_FRAMES	4
+#define BRINGUP_COLS	24
+#define BRINGUP_COL_W	(BRINGUP_FB_W / BRINGUP_COLS)
 
 void __init bringup_paint(u32 color)
 {
+	static int col __initdata;
+	u32 *base = bringup_fb;
+	int f, y, x, i;
+
 	if (!strstr(boot_command_line, "bringup_paint"))
 		return;
-	/*
-	 * The splash region is reserved RAM: memremap()/ioremap_cache() both
-	 * refuse it, so the only sink that reaches the panel is the early
-	 * fixmap remap (non-cacheable, no flush needed). setup_arch therefore
-	 * no longer calls early_ioremap_reset().
-	 */
-	if (!bringup_fb)
-		bringup_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
-	if (bringup_fb) {
-		memset32(bringup_fb, color, BRINGUP_SZ / 4);
-		mb();
-		return;
+	if (!base) {
+		base = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
+		bringup_fb = base;
 	}
-	/* fall back to the fixmap sink if the region is still mapped as RAM */
-	bringup_paint_early(color);
+	if (!base)
+		return;
+
+	i = col++;
+	if (i >= BRINGUP_COLS)
+		i = BRINGUP_COLS - 1;
+
+	/* the scanned frame may be any of the buffered ones: mark them all */
+	for (f = 0; f < BRINGUP_FRAMES; f++) {
+		u32 *fr = base + (f * BRINGUP_FRAME) / 4;
+
+		for (y = 0; y < BRINGUP_FB_H; y++)
+			for (x = i * BRINGUP_COL_W; x < (i + 1) * BRINGUP_COL_W; x++)
+				fr[y * BRINGUP_FB_W + x] = color;
+	}
+	mb();
+	/* leave the bar up long enough to be seen */
+	mdelay(150);
 }
 
 static bool __init bringup_paint_on(void)
