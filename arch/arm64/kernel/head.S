@@ -550,6 +550,19 @@ SYM_FUNC_START_LOCAL(__no_granule_support)
 	b	1b
 SYM_FUNC_END(__no_granule_support)
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	/* hi, lo: paint (hi << 16) | lo as a full-screen rung */
+	.macro	ladder_paint hi, lo
+	movz	x9, #0xb800, lsl #16
+	movz	w10, #\hi, lsl #16
+	movk	w10, #\lo
+	mov	x11, #0x40000
+9:	str	w10, [x9], #4
+	subs	x11, x11, #1
+	b.ne	9b
+	.endm
+#endif
+
 SYM_FUNC_START_LOCAL(__primary_switch)
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
 	/* Second rung: page tables are built, the MMU is still off. */
@@ -570,8 +583,14 @@ SYM_FUNC_START_LOCAL(__primary_switch)
 	mov	x0, x20				// pass the full boot status
 	mov	x1, x21				// pass the FDT
 	bl	__pi_early_map_kernel		// Map and relocate the kernel
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	ladder_paint 0xff, 0x0080	/* 5a: early_map_kernel returned */
+#endif
 
 	ldr	x8, =__primary_switched
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+	ladder_paint 0x80, 0xff00	/* 5b: jump target loaded */
+#endif
 	adrp	x0, KERNEL_START		// __pa(KERNEL_START)
 	br	x8
 SYM_FUNC_END(__primary_switch)
