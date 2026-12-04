@@ -296,59 +296,11 @@ u64 cpu_logical_map(unsigned int cpu)
 #define BRINGUP_PA	0xb8000000ULL
 #define BRINGUP_SZ	0x2b00000UL
 
-static void __init bringup_sleep_ms(unsigned int ms);
-
-static void __init bringup_paint_early(u32 color)
-{
-	phys_addr_t pa = BRINGUP_PA;
-	size_t left = BRINGUP_SZ;
-
-	/* fixmap-backed: usable before the linear map exists */
-	while (left) {
-		size_t n = min_t(size_t, left, SZ_64K);
-		void *v = early_memremap_prot(pa, n, PROT_NORMAL_NC);
-
-		if (v) {
-			memset32(v, color, n / 4);
-			early_memunmap(v, n);
-		}
-		pa += n;
-		left -= n;
-	}
-	/* NC writes: just make sure they have reached DRAM for the display */
-	asm volatile("dsb st" ::: "memory");
-	bringup_sleep_ms(200);
-}
-
 /*
  * Progress bar instead of a flood fill: mark N paints column N, so the panel
  * keeps the whole history and the rightmost non-background column names the
  * last stage reached - no need to catch a colour as it flashes past.
  */
-/*
- * Real sleep using the arch counter: mdelay() before calibrate_delay() uses an
- * uncalibrated loops_per_jiffy and elapses almost instantly.
- */
-static void __init bringup_sleep_ms(unsigned int ms)
-{
-	u64 frq, start, now, target;
-
-	asm volatile("mrs %0, cntfrq_el0" : "=r"(frq));
-	/* CNTFRQ can read as 0 or junk on some firmware: only trust sane values */
-	if (frq >= 1000000ULL && frq <= 500000000ULL) {
-		target = (frq / 1000ULL) * ms;
-		asm volatile("mrs %0, cntvct_el0" : "=r"(start));
-		do {
-			cpu_relax();
-			asm volatile("mrs %0, cntvct_el0" : "=r"(now));
-		} while ((now - start) < target);
-	} else {
-		/* no usable counter frequency: burn CPU instead */
-		for (u64 i = 0; i < (u64)ms * 400000ULL; i++)
-			cpu_relax();
-	}
-}
-
 #define BRINGUP_FB_W	1080
 #define BRINGUP_FB_H	2460
 #define BRINGUP_FRAME	(BRINGUP_FB_W * BRINGUP_FB_H * 4)
@@ -384,16 +336,7 @@ void __init bringup_paint(u32 color)
 				fr[y * BRINGUP_FB_W + x] = color;
 	}
 	mb();
-	/* leave the bar up long enough to be seen */
-	bringup_sleep_ms(200);
 }
-
-static bool __init bringup_paint_on(void)
-{
-	return strstr(boot_command_line, "bringup_paint") != NULL;
-}
-
-#define BRINGUP_COLOR(c)	do { if (bringup_paint_on()) bringup_paint_early(c); } while (0)
 
 void __init __no_sanitize_address setup_arch(char **cmdline_p)
 {
@@ -406,11 +349,9 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 	early_fixmap_init();
 	early_ioremap_init();
 
-	BRINGUP_COLOR(0x00ffff00);	/* yellow: C runs, fixmap+ioremap ok */
 
 	setup_machine_fdt(__fdt_pointer);
 
-	BRINGUP_COLOR(0x00404040);	/* orange: DT verified/parsed */
 
 	/*
 	 * Initialise the static keys early as they may be enabled by the
@@ -452,11 +393,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	arm64_memblock_init();
 
-	BRINGUP_COLOR(0x008000ff);	/* violet: memblock ok */
-
 	paging_init();
-
-	BRINGUP_COLOR(0x0000ff00);	/* green: MMU + linear map */
 
 	acpi_table_upgrade();
 
@@ -472,7 +409,6 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
 
 	request_standard_resources();
 
-	BRINGUP_COLOR(0x000000ff);	/* blue: setup_arch done */
 	/* bring-up: keep the early fixmap alive so paint still works */
 
 	if (acpi_disabled)
