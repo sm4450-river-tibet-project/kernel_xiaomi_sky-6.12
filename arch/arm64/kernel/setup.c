@@ -476,11 +476,42 @@ void bringup_print(const char *s)
 		bringup_txt_putc(*s++);
 }
 
+/*
+ * The bootloader arms the AP watchdog and nothing pets it until userspace is
+ * far enough along to load qcom_wdt_core.ko, so any delay during module load
+ * becomes a reset eleven seconds in - taking the panel log with it. Clearing
+ * WDT_EN is the driver's own stop(), and it leaves a hang on screen instead.
+ */
+#define BRINGUP_WDT_BASE 0x17410000UL
+#define BRINGUP_WDT_EN   0x8
+
+static u32 __init bringup_wdt_off(void)
+{
+	void __iomem *base = ioremap(BRINGUP_WDT_BASE, SZ_4K);
+	u32 en;
+
+	if (!base)
+		return 0xffffffff;
+
+	en = readl(base + BRINGUP_WDT_EN);
+	writel(0, base + BRINGUP_WDT_EN);
+	iounmap(base);
+
+	return en;
+}
+
 static int __init bringup_con_setup(void)
 {
+	u32 wdt_en;
+
 	bringup_gate = strstr(boot_command_line, "bringup_paint") != NULL;
 
+	/* first, so the text is on screen even if the poke itself is fatal */
 	bringup_print("bringup: panel console alive\n");
+
+	wdt_en = bringup_wdt_off();
+	bringup_print(wdt_en == 0xffffffff ? "bringup: wdt ioremap failed\n" :
+		      "bringup: ap wdt disabled\n");
 
 	register_console(&bringup_con);
 	pr_warn("bringup: console up, %dx%d cells\n",
