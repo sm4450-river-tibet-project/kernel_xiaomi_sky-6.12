@@ -939,7 +939,8 @@ static inline void bringup_mark(u32 color) { }
 #endif
 
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
-#define BRINGUP_STEP(name)	pr_warn("bringup: " name "\n")
+extern void bringup_print(const char *s);
+#define BRINGUP_STEP(name)	bringup_print("bringup: " name "\n")
 #else
 #define BRINGUP_STEP(name)	do { } while (0)
 #endif

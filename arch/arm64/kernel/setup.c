@@ -423,6 +423,7 @@ static void bringup_con_write(struct console *co, const char *s, unsigned int co
 {
 	unsigned int i;
 
+	bringup_txt_lazy_init();
 	for (i = 0; i < count; i++)
 		bringup_txt_putc(s[i]);
 }
@@ -436,41 +437,18 @@ static struct console bringup_con = {
 	.index	= -1,
 };
 
-/*
- * The bootloader arms the AP watchdog (qcom,wdt@17410000) and nothing pets it
- * before userspace loads qcom_wdt_core.ko, so any hang becomes a reset about
- * eleven seconds later and the panel loses the evidence. This is the driver's
- * own stop(): clear WDT_EN.
- */
-#define BRINGUP_WDT_PA	0x17410000UL
-#define BRINGUP_WDT_EN	0x8
-
-static u32 __init bringup_wdt_off(void)
-{
-	void __iomem *base;
-	u32 en;
-
-	base = ioremap(BRINGUP_WDT_PA, SZ_4K);
-	if (!base)
-		return 0xffffffff;
-
-	en = readl(base + BRINGUP_WDT_EN);
-	writel(0, base + BRINGUP_WDT_EN);
-	/* no iounmap: the rest of the ladder keeps using static mappings */
-
-	return en;
-}
-
-static int __init bringup_con_setup(void)
+static void bringup_txt_lazy_init(void)
 {
 	int f;
 
+	if (bringup_txt_fb)
+		return;
 	if (!strstr(boot_command_line, "bringup_paint"))
-		return 0;
+		return;
 
 	bringup_txt_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
 	if (!bringup_txt_fb)
-		return 0;
+		return;
 
 	bringup_txt_cols = BRINGUP_FB_W / BRINGUP_TXT_W;
 	bringup_txt_rows = BRINGUP_FB_H / BRINGUP_TXT_H;
@@ -478,15 +456,28 @@ static int __init bringup_con_setup(void)
 	for (f = 0; f < BRINGUP_FRAMES; f++)
 		memset32(bringup_txt_fb + (f * BRINGUP_FRAME) / 4, BRINGUP_TXT_BG,
 			 BRINGUP_FRAME / 4);
+}
 
-	{
-		u32 wdt_en = bringup_wdt_off();
+/*
+ * Draw straight to the panel. Deliberately does not go through printk: a
+ * registered console still has to survive preferred-console selection and
+ * per-console level filtering, and that is exactly what silently ate every
+ * message so far. This cannot be filtered.
+ */
+void bringup_print(const char *s)
+{
+	bringup_txt_lazy_init();
+	while (*s)
+		bringup_txt_putc(*s++);
+}
 
-		register_console(&bringup_con);
+static int __init bringup_con_setup(void)
+{
+	bringup_print("bringup: panel console alive\n");
 
-		pr_warn("bringup: console up, %dx%d cells, ap wdt en was 0x%x\n",
-			bringup_txt_cols, bringup_txt_rows, wdt_en);
-	}
+	register_console(&bringup_con);
+	pr_warn("bringup: console up, %dx%d cells\n",
+		bringup_txt_cols, bringup_txt_rows);
 
 	return 0;
 }
