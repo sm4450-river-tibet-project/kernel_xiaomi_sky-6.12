@@ -938,6 +938,12 @@ static void __init bringup_mark(u32 color)
 static inline void bringup_mark(u32 color) { }
 #endif
 
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+#define BRINGUP_STEP(name)	pr_warn("bringup: " name "\n")
+#else
+#define BRINGUP_STEP(name)	do { } while (0)
+#endif
+
 asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
 void start_kernel(void)
 {
@@ -1106,6 +1112,7 @@ void start_kernel(void)
 		panic("Too many boot %s vars at `%s'", panic_later,
 		      panic_param);
 
+	BRINGUP_STEP("lockdep_init");
 	lockdep_init();
 
 	/*
@@ -1113,6 +1120,7 @@ void start_kernel(void)
 	 * to self-test [hard/soft]-irqs on/off lock inversion bugs
 	 * too:
 	 */
+	BRINGUP_STEP("locking_selftest");
 	locking_selftest();
 
 #ifdef CONFIG_BLK_DEV_INITRD
@@ -1124,17 +1132,25 @@ void start_kernel(void)
 		initrd_start = 0;
 	}
 #endif
+	BRINGUP_STEP("setup_per_cpu_pageset");
 	setup_per_cpu_pageset();
+	BRINGUP_STEP("numa_policy_init");
 	numa_policy_init();
+	BRINGUP_STEP("acpi_early_init");
 	acpi_early_init();
 	if (late_time_init)
 		late_time_init();
+	BRINGUP_STEP("sched_clock_init");
 	sched_clock_init();
+	BRINGUP_STEP("calibrate_delay");
 	calibrate_delay();
 
+	BRINGUP_STEP("arch_cpu_finalize_init");
 	arch_cpu_finalize_init();
 
+	BRINGUP_STEP("pid_idr_init");
 	pid_idr_init();
+	BRINGUP_STEP("anon_vma_init");
 	anon_vma_init();
 #ifdef CONFIG_X86
 	if (efi_enabled(EFI_RUNTIME_SERVICES))
@@ -1142,26 +1158,38 @@ void start_kernel(void)
 #endif
 	thread_stack_cache_init();
 	cred_init();
+	BRINGUP_STEP("fork_init");
 	fork_init();
+	BRINGUP_STEP("proc_caches_init");
 	proc_caches_init();
 	uts_ns_init();
+	BRINGUP_STEP("key_init");
 	key_init();
+	BRINGUP_STEP("security_init");
 	security_init();
+	BRINGUP_STEP("dbg_late_init");
 	dbg_late_init();
+	BRINGUP_STEP("net_ns_init");
 	net_ns_init();
+	BRINGUP_STEP("vfs_caches_init");
 	vfs_caches_init();
+	BRINGUP_STEP("pagecache_init");
 	pagecache_init();
+	BRINGUP_STEP("signals_init");
 	signals_init();
 	seq_file_init();
+	BRINGUP_STEP("proc_root_init");
 	proc_root_init();
 	nsfs_init();
 	pidfs_init();
 	cpuset_init();
 	mem_cgroup_init();
+	BRINGUP_STEP("cgroup_init");
 	cgroup_init();
 	taskstats_init_early();
 	delayacct_init();
 
+	BRINGUP_STEP("acpi_subsystem_init");
 	acpi_subsystem_init();
 	arch_post_acpi_subsys_init();
 	kcsan_init();
@@ -1169,6 +1197,7 @@ void start_kernel(void)
 	/* Do the rest non-__init'ed, we're now alive */
 	bringup_mark(0x00ff0000);	/* red: start_kernel done */
 
+	BRINGUP_STEP("rest_init");
 	rest_init();
 
 	/*

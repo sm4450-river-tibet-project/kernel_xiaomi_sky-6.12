@@ -34,6 +34,7 @@
 #include <linux/mm.h>
 #include <linux/string.h>
 #include <linux/sizes.h>
+#include <linux/font.h>
 #include <asm/early_ioremap.h>
 #include <asm/pgtable.h>
 #include <linux/io.h>
@@ -337,6 +338,128 @@ void __init bringup_paint(u32 color)
 	}
 	mb();
 }
+
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+/*
+ * Text console on the splash buffer.
+ *
+ * Counting coloured columns stops scaling after a handful of stages and a
+ * colour cannot carry a message. Once this is registered every printk is
+ * readable on the panel, including panic and oops output. It is a
+ * console_initcall so it comes up exactly at console_init(), before the part
+ * of start_kernel() that still has to be bisected.
+ */
+#define BRINGUP_TXT_SCALE	2
+#define BRINGUP_TXT_BG		0x00000000
+#define BRINGUP_TXT_FG		0x00ffffff
+#define BRINGUP_TXT_W		(8 * BRINGUP_TXT_SCALE)
+#define BRINGUP_TXT_H		(16 * BRINGUP_TXT_SCALE)
+
+/* Deliberately not __initdata: panic output is written long after initmem is freed. */
+static void *bringup_txt_fb;
+static int bringup_txt_col;
+static int bringup_txt_row;
+static int bringup_txt_cols = 1;
+static int bringup_txt_rows = 1;
+
+static void bringup_txt_glyph(u32 *fb, int px, int py, unsigned char ch)
+{
+	const unsigned char *g = (const unsigned char *)font_vga_8x16.data +
+				 (unsigned int)ch * 16;
+	int x, y, sx, sy;
+
+	for (y = 0; y < 16; y++) {
+		for (x = 0; x < 8; x++) {
+			u32 c = (g[y] & (0x80 >> x)) ? BRINGUP_TXT_FG : BRINGUP_TXT_BG;
+
+			for (sy = 0; sy < BRINGUP_TXT_SCALE; sy++) {
+				u32 *line = fb + (py + y * BRINGUP_TXT_SCALE + sy) *
+					    BRINGUP_FB_W + px + x * BRINGUP_TXT_SCALE;
+
+				for (sx = 0; sx < BRINGUP_TXT_SCALE; sx++)
+					line[sx] = c;
+			}
+		}
+	}
+}
+
+static void bringup_txt_putc(char c)
+{
+	u32 *base = bringup_txt_fb;
+	int f;
+
+	if (!base)
+		return;
+
+	if (c == '\r') {
+		bringup_txt_col = 0;
+		return;
+	}
+	if (c == '\n') {
+		bringup_txt_col = 0;
+		if (++bringup_txt_row >= bringup_txt_rows)
+			bringup_txt_row = 0;
+		return;
+	}
+	if (c < ' ' || c > '~')
+		c = '?';
+
+	if (bringup_txt_col >= bringup_txt_cols) {
+		bringup_txt_col = 0;
+		if (++bringup_txt_row >= bringup_txt_rows)
+			bringup_txt_row = 0;
+	}
+
+	/* MDSS may scan any of the buffered frames: draw into all of them */
+	for (f = 0; f < BRINGUP_FRAMES; f++)
+		bringup_txt_glyph(base + (f * BRINGUP_FRAME) / 4,
+				  bringup_txt_col * BRINGUP_TXT_W,
+				  bringup_txt_row * BRINGUP_TXT_H, c);
+
+	bringup_txt_col++;
+}
+
+static void bringup_con_write(struct console *co, const char *s, unsigned int count)
+{
+	unsigned int i;
+
+	for (i = 0; i < count; i++)
+		bringup_txt_putc(s[i]);
+}
+
+static struct console bringup_con = {
+	.name	= "bringuptxt",
+	.write	= bringup_con_write,
+	.index	= -1,
+};
+
+static int __init bringup_con_setup(void)
+{
+	int f;
+
+	if (!strstr(boot_command_line, "bringup_paint"))
+		return 0;
+
+	bringup_txt_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
+	if (!bringup_txt_fb)
+		return 0;
+
+	bringup_txt_cols = BRINGUP_FB_W / BRINGUP_TXT_W;
+	bringup_txt_rows = BRINGUP_FB_H / BRINGUP_TXT_H;
+
+	for (f = 0; f < BRINGUP_FRAMES; f++)
+		memset32(bringup_txt_fb + (f * BRINGUP_FRAME) / 4, BRINGUP_TXT_BG,
+			 BRINGUP_FRAME / 4);
+
+	register_console(&bringup_con);
+
+	pr_warn("bringup: text console up, %d x %d cells\n",
+		bringup_txt_cols, bringup_txt_rows);
+
+	return 0;
+}
+console_initcall(bringup_con_setup);
+#endif /* CONFIG_ARM64_BRINGUP_LADDER */
 
 void __init __no_sanitize_address setup_arch(char **cmdline_p)
 {
