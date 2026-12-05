@@ -1338,13 +1338,23 @@ static const struct auxiliary_device_id gh_rm_drv_id_table[] = {
 
 static struct device_node *gh_rm_find_of_node(void)
 {
+	static const char *const rm_compat[] = {
+		"gunyah-resource-manager",
+		"qcom,resource-manager-1-0",
+		"qcom,resource-manager",
+	};
 	struct device_node *gunyah_np __free(device_node) = NULL;
+	struct device_node *rm_np = NULL;
+	int i;
 
 	gunyah_np = of_find_node_by_path("/hypervisor");
 	if (!gunyah_np)
 		return NULL;
 
-	return of_get_compatible_child(gunyah_np, "gunyah-resource-manager");
+	for (i = 0; i < ARRAY_SIZE(rm_compat) && !rm_np; i++)
+		rm_np = of_get_compatible_child(gunyah_np, rm_compat[i]);
+
+	return rm_np;
 }
 
 static int gh_rm_drv_probe(struct auxiliary_device *adev,

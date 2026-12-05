@@ -739,11 +739,17 @@ static int gunyah_rm_probe_info_area(struct gunyah_rm *rm)
 	return 0;
 }
 
+static const char *const rm_compat[] = {
+	"gunyah-resource-manager",
+	"qcom,resource-manager-1-0",
+	"qcom,resource-manager",
+};
+
 static int gunyah_rm_get_of_info(struct gunyah_rm *rm)
 {
 	struct device_node *gunyah_np __free(device_node) = NULL;
 	struct device_node *rm_np __free(device_node) = NULL;
-	int ret;
+	int ret, i;
 
 	if (!arch_is_gunyah_guest())
 		return -ENODEV;
@@ -752,7 +758,14 @@ static int gunyah_rm_get_of_info(struct gunyah_rm *rm)
 	if (!gunyah_np)
 		return -ENODEV;
 
-	rm_np = of_get_compatible_child(gunyah_np, "gunyah-resource-manager");
+	/*
+	 * Firmware publishes the RM node under Qualcomm's compatible strings while
+	 * mainline only knows "gunyah-resource-manager". The node layout is the
+	 * same - reg holds the per-boot TX/RX capability ids and there are two
+	 * interrupts - so accept whichever string this hypervisor provided.
+	 */
+	for (i = 0; i < ARRAY_SIZE(rm_compat) && !rm_np; i++)
+		rm_np = of_get_compatible_child(gunyah_np, rm_compat[i]);
 	if (!rm_np)
 		return -ENODEV;
 

@@ -14,6 +14,18 @@ static const uuid_t GUNYAH_UUID = UUID_INIT(0xc1d58fcd, 0xa453, 0x5fdb, 0x92,
 					    0x65, 0xce, 0x36, 0x67, 0x3d, 0x5f,
 					    0x14);
 
+/*
+ * Qualcomm's shipping hypervisor answers the vendor-hyp UID call with its own
+ * UUID instead of the Gunyah one. It is the same hypervisor, so a guest has to
+ * accept both - otherwise every Gunyah driver bails with -ENODEV and the
+ * resource manager never binds, which leaves the 6.12 heap manager without the
+ * hypervisor resources it asks for at module_init.
+ */
+/* {19bd54bd-0b37-571b-946f-609b54539de6} */
+static const uuid_t QCOM_HYP_UUID = UUID_INIT(0x19bd54bd, 0x0b37, 0x571b, 0x94,
+					      0x6f, 0x60, 0x9b, 0x54, 0x53,
+					      0x9d, 0xe6);
+
 bool arch_is_gunyah_guest(void)
 {
 	struct arm_smccc_res res;
@@ -28,7 +40,8 @@ bool arch_is_gunyah_guest(void)
 	up[2] = lower_32_bits(res.a2);
 	up[3] = lower_32_bits(res.a3);
 
-	return uuid_equal(&uuid, &GUNYAH_UUID);
+	return uuid_equal(&uuid, &GUNYAH_UUID) ||
+	       uuid_equal(&uuid, &QCOM_HYP_UUID);
 }
 EXPORT_SYMBOL_GPL(arch_is_gunyah_guest);
 
