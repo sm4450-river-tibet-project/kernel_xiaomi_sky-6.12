@@ -439,13 +439,16 @@ static struct console bringup_con = {
 	.index	= -1,
 };
 
+/* latched from boot_command_line while it is still alive, see bringup_con_setup */
+static bool bringup_gate;
+
 static void bringup_txt_lazy_init(void)
 {
 	int f;
 
 	if (bringup_txt_fb)
 		return;
-	if (!strstr(boot_command_line, "bringup_paint"))
+	if (!bringup_gate)
 		return;
 
 	bringup_txt_fb = memremap(BRINGUP_PA, BRINGUP_SZ, MEMREMAP_WC);
@@ -475,6 +478,8 @@ void bringup_print(const char *s)
 
 static int __init bringup_con_setup(void)
 {
+	bringup_gate = strstr(boot_command_line, "bringup_paint") != NULL;
+
 	bringup_print("bringup: panel console alive\n");
 
 	register_console(&bringup_con);
