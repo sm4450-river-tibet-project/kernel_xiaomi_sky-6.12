@@ -419,6 +419,8 @@ static void bringup_txt_putc(char c)
 	bringup_txt_col++;
 }
 
+static void bringup_txt_lazy_init(void);
+
 static void bringup_con_write(struct console *co, const char *s, unsigned int count)
 {
 	unsigned int i;
