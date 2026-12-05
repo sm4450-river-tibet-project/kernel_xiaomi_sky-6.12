@@ -430,8 +430,36 @@ static void bringup_con_write(struct console *co, const char *s, unsigned int co
 static struct console bringup_con = {
 	.name	= "bringuptxt",
 	.write	= bringup_con_write,
+	/* CON_ENABLED matters: the cmdline carries console=ttynull, which is the
+	 * preferred console, and an unenabled console is handed no output at all. */
+	.flags	= CON_ENABLED,
 	.index	= -1,
 };
+
+/*
+ * The bootloader arms the AP watchdog (qcom,wdt@17410000) and nothing pets it
+ * before userspace loads qcom_wdt_core.ko, so any hang becomes a reset about
+ * eleven seconds later and the panel loses the evidence. This is the driver's
+ * own stop(): clear WDT_EN.
+ */
+#define BRINGUP_WDT_PA	0x17410000UL
+#define BRINGUP_WDT_EN	0x8
+
+static u32 __init bringup_wdt_off(void)
+{
+	void __iomem *base;
+	u32 en;
+
+	base = ioremap(BRINGUP_WDT_PA, SZ_4K);
+	if (!base)
+		return 0xffffffff;
+
+	en = readl(base + BRINGUP_WDT_EN);
+	writel(0, base + BRINGUP_WDT_EN);
+	/* no iounmap: the rest of the ladder keeps using static mappings */
+
+	return en;
+}
 
 static int __init bringup_con_setup(void)
 {
@@ -451,10 +479,14 @@ static int __init bringup_con_setup(void)
 		memset32(bringup_txt_fb + (f * BRINGUP_FRAME) / 4, BRINGUP_TXT_BG,
 			 BRINGUP_FRAME / 4);
 
-	register_console(&bringup_con);
+	{
+		u32 wdt_en = bringup_wdt_off();
 
-	pr_warn("bringup: text console up, %d x %d cells\n",
-		bringup_txt_cols, bringup_txt_rows);
+		register_console(&bringup_con);
+
+		pr_warn("bringup: console up, %dx%d cells, ap wdt en was 0x%x\n",
+			bringup_txt_cols, bringup_txt_rows, wdt_en);
+	}
 
 	return 0;
 }
