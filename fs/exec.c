@@ -1227,6 +1227,13 @@ EXPORT_SYMBOL_GPL(__set_task_comm);
  * signal (via de_thread() or coredump), or will have SEGV raised
  * (after exec_mmap()) by search_binary_handler (see below).
  */
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+extern void bringup_stage(int idx, u32 color);
+#define EXEC_MARK(n)	bringup_stage(n, 0x00ffffff)
+#else
+#define EXEC_MARK(n)	do { } while (0)
+#endif
+
 int begin_new_exec(struct linux_binprm * bprm)
 {
 	struct task_struct *me = current;
@@ -1249,6 +1256,7 @@ int begin_new_exec(struct linux_binprm * bprm)
 	 * Ensure all future errors are fatal.
 	 */
 	bprm->point_of_no_return = true;
+	EXEC_MARK(18);		/* new mm installed, no way back */
 
 	/* Make this the only thread in the thread group */
 	retval = de_thread(me);
@@ -1871,6 +1879,7 @@ static int bprm_execve(struct linux_binprm *bprm)
 	 * where setuid-ness is evaluated.
 	 */
 	check_unsafe_exec(bprm);
+	EXEC_MARK(17);		/* execve entered */
 	current->in_execve = 1;
 	sched_mm_cid_before_execve(current);
 
@@ -1884,6 +1893,7 @@ static int bprm_execve(struct linux_binprm *bprm)
 	retval = exec_binprm(bprm);
 	if (retval < 0)
 		goto out;
+	EXEC_MARK(19);		/* ELF loaded */
 
 	sched_mm_cid_after_execve(current);
 	/* execve succeeded */

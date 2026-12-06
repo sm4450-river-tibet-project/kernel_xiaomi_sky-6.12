@@ -931,8 +931,7 @@ early_param("android_arch_task_struct_size", task_struct_vendor_size_setup);
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
 static void __init bringup_mark(u32 color)
 {
-	if (strstr(boot_command_line, "bringup_paint"))
-		bringup_paint(color);
+	/* retired */
 }
 #else
 static inline void bringup_mark(u32 color) { }
@@ -941,6 +940,33 @@ static inline void bringup_mark(u32 color) { }
 #ifdef CONFIG_ARM64_BRINGUP_LADDER
 extern void bringup_print(const char *s);
 #define BRINGUP_STEP(name)	bringup_print("bringup: " name "\n")
+extern void bringup_stage(int idx, u32 color);
+extern void bringup_tick(unsigned int sec);
+extern void bringup_banner(const char *s);
+extern void bringup_clear(void);
+extern void bringup_freeze_set(int on);
+extern void bringup_schedule_snapshot(void);
+
+static int bringup_beat(void *unused)
+{
+	unsigned long n = 0;
+	char b[24];
+
+	/* green block = the beat thread really ran; without it a black counter
+	 * cannot be told apart from "the kthread never started" */
+	while (!kthread_should_stop()) {
+		snprintf(b, sizeof(b), "HB%lu\n", n++);
+		bringup_print(b);
+		msleep_interruptible(1000);
+	}
+	return 0;
+}
+
+static void __init bringup_start_beat(void)
+{
+	if (strstr(boot_command_line, "bringup_paint"))
+		kthread_run(bringup_beat, NULL, "bp-beat");
+}
 #else
 #define BRINGUP_STEP(name)	do { } while (0)
 #endif
@@ -1475,8 +1501,11 @@ static void __init do_pre_smp_initcalls(void)
 static int run_init_process(const char *init_filename)
 {
 	const char *const *p;
+	int ret;
 
 	argv_init[0] = init_filename;
+	bringup_stage(15, 0x00ff00ff);
+	bringup_print("skyinit: K6 exec go\n");
 	pr_info("Run %s as init process\n", init_filename);
 	pr_debug("  with arguments:\n");
 	for (p = argv_init; *p; p++)
@@ -1484,7 +1513,21 @@ static int run_init_process(const char *init_filename)
 	pr_debug("  with environment:\n");
 	for (p = envp_init; *p; p++)
 		pr_debug("    %s\n", *p);
-	return kernel_execve(init_filename, argv_init, envp_init);
+	ret = kernel_execve(init_filename, argv_init, envp_init);
+	/* exec failed: paint -ret (the errno) as 4 bits in row-2 slots 1..4,
+	 * white = bit set. 2=ENOENT 8=ENOEXEC 12=ENOMEM 13=EACCES 1=EPERM */
+	bringup_tick((unsigned int)(-ret));
+	/*
+	 * One thing on an otherwise empty panel, frozen: this is the only way a
+	 * phone camera can read it, and nothing else may scroll over it.
+	 */
+	if (ret) {
+		char b[64];
+
+		snprintf(b, sizeof(b), "exec %s failed rc=%d\n", init_filename, ret);
+		bringup_print(b);
+	}
+	return ret;
 }
 
 static int try_to_run_init_process(const char *init_filename)
@@ -1563,30 +1606,48 @@ static int __ref kernel_init(void *unused)
 	 */
 	wait_for_completion(&kthreadd_done);
 
+	bringup_print("R0 kthreadd-done\n");
+	bringup_stage(0, 0x00ff0000);
 	kernel_init_freeable();
+	bringup_print("R1 freeable-returned\n");
+	bringup_stage(7, 0x0000a0ff);
 	/* need to finish all async __init code before freeing the memory */
 	async_synchronize_full();
+	bringup_print("R2 async-synced\n");
+	bringup_stage(8, 0x000000ff);
 
 	system_state = SYSTEM_FREEING_INITMEM;
 	kprobe_free_init_mem();
 	ftrace_free_init_mem();
 	kgdb_free_init_mem();
 	exit_boot_config();
+	bringup_print("R3 pre-free-initmem\n");
+	bringup_stage(9, 0x008000ff);
 	free_initmem();
+	bringup_print("R4 initmem-freed\n");
+	bringup_stage(10, 0x00c000ff);
 	mark_readonly();
+	bringup_print("R5 rodata-locked\n");
+	bringup_stage(11, 0x00ff00a0);
 
 	/*
 	 * Kernel mappings are now finalized - update the userspace page-table
 	 * to finalize PTI.
 	 */
 	pti_finalize();
+	bringup_print("R6 pti-final\n");
+	bringup_stage(12, 0x00ffffff);
 
 	system_state = SYSTEM_RUNNING;
 	numa_default_policy();
 
 	rcu_end_inkernel_boot();
+	bringup_print("R7 rcu-end\n");
+	bringup_stage(13, 0x00808080);
 
 	do_sysctl_args();
+	bringup_print("R8 pre-exec-call\n");
+	bringup_stage(14, 0x0080ffff);
 
 	if (ramdisk_execute_command) {
 		ret = run_init_process(ramdisk_execute_command);
@@ -1677,17 +1738,27 @@ static noinline void __init kernel_init_freeable(void)
 	do_basic_setup();
 
 	bringup_mark(0x00ffffff);	/* white: initcalls done */
+	bringup_print("K1 initcalls-done\n");
+	bringup_stage(1, 0x00ff8000);
 
 	kunit_run_all_tests();
+	bringup_mark(0x0000ff00); bringup_print("K2 kunit-done\n");
+	bringup_stage(2, 0x00ffff00);
 
 	wait_for_initramfs();
+	bringup_mark(0x0000ffff); bringup_print("K3 initramfs-ready\n");
+	bringup_stage(3, 0x0080ff00);
 	console_on_rootfs();
+	bringup_mark(0x00ffff00); bringup_print("K4 console-open\n");
+	bringup_stage(4, 0x0000ff00);
 
 	/*
 	 * check if there is an early userspace init.  If yes, let it do all
 	 * the work
 	 */
 	if (init_eaccess(ramdisk_execute_command) != 0) {
+		bringup_mark(0x00808080); bringup_stage(5, 0x00ff0000);
+		bringup_print("K5 no-rdinit\n");
 		ramdisk_execute_command = NULL;
 		prepare_namespace();
 	}
@@ -1701,5 +1772,9 @@ static noinline void __init kernel_init_freeable(void)
 	 * and default modules
 	 */
 
+	bringup_print("R9 rdinit-ok\n");
+	bringup_stage(5, 0x0000ff80);
 	integrity_load_keys();
+	bringup_print("R9c integrity-out\n");
+	bringup_stage(6, 0x0000ffff);
 }

@@ -275,8 +275,22 @@ static void do_kernel_restart_prepare(void)
  *	Shutdown everything and perform a clean reboot.
  *	This is not safe to call in interrupt context.
  */
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+extern void bringup_stage(int idx, u32 color);
+extern void bringup_print(const char *s);
+#define BRINGUP_RESTART_MARK()	do { bringup_stage(16, 0x00ff0000); \
+		bringup_print("RESTART requested\n"); } while (0)
+#define BRINGUP_POWEROFF_MARK()	bringup_stage(18, 0x000080ff)
+#define BRINGUP_HALT_MARK()	bringup_stage(19, 0x0000ff00)
+#else
+#define BRINGUP_RESTART_MARK()	do { } while (0)
+#define BRINGUP_POWEROFF_MARK()	do { } while (0)
+#define BRINGUP_HALT_MARK()	do { } while (0)
+#endif
+
 void kernel_restart(char *cmd)
 {
+	BRINGUP_RESTART_MARK();
 	kernel_restart_prepare(cmd);
 	do_kernel_restart_prepare();
 	migrate_to_reboot_cpu();
@@ -305,6 +319,7 @@ static void kernel_shutdown_prepare(enum system_states state)
  */
 void kernel_halt(void)
 {
+	BRINGUP_HALT_MARK();
 	kernel_shutdown_prepare(SYSTEM_HALT);
 	migrate_to_reboot_cpu();
 	syscore_shutdown();
@@ -695,6 +710,7 @@ EXPORT_SYMBOL_GPL(kernel_can_power_off);
  */
 void kernel_power_off(void)
 {
+	BRINGUP_POWEROFF_MARK();
 	kernel_shutdown_prepare(SYSTEM_POWER_OFF);
 	do_kernel_power_off_prepare();
 	migrate_to_reboot_cpu();

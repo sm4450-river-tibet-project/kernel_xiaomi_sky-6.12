@@ -6,6 +6,8 @@
  * Copyright (C) 2012 ARM Ltd.
  */
 
+#include <linux/workqueue.h>
+#include <linux/jiffies.h>
 #include <linux/acpi.h>
 #include <linux/export.h>
 #include <linux/kernel.h>
@@ -306,7 +308,7 @@ u64 cpu_logical_map(unsigned int cpu)
 #define BRINGUP_FB_H	2460
 #define BRINGUP_FRAME	(BRINGUP_FB_W * BRINGUP_FB_H * 4)
 #define BRINGUP_FRAMES	4
-#define BRINGUP_COLS	24
+#define BRINGUP_COLS	32
 #define BRINGUP_COL_W	(BRINGUP_FB_W / BRINGUP_COLS)
 
 void __init bringup_paint(u32 color)
@@ -354,6 +356,16 @@ void __init bringup_paint(u32 color)
 #define BRINGUP_TXT_FG		0x00ffffff
 #define BRINGUP_TXT_W		(8 * BRINGUP_TXT_SCALE)
 #define BRINGUP_TXT_H		(16 * BRINGUP_TXT_SCALE)
+/*
+ * Fixed boot-stage strip along the top edge: one cell per stage, painted
+ * once when the stage is reached and never repainted, so the painted run
+ * survives the text ring scrolling and wrapping. Text is drawn below it.
+ */
+#define BRINGUP_BAR_H		128
+#define BRINGUP_CELL		64	/* stage cell width  */
+#define BRINGUP_CELL_H		60	/* stage cell height */
+#define BRINGUP_CELL_GAP	0	/* contiguous: one long bar */
+#define BRINGUP_BEAT_Y		64	/* heartbeat block, below the bar */
 
 /* Deliberately not __initdata: panic output is written long after initmem is freed. */
 static void *bringup_txt_fb;
@@ -361,6 +373,8 @@ static int bringup_txt_col;
 static int bringup_txt_row;
 static int bringup_txt_cols = 1;
 static int bringup_txt_rows = 1;
+/* set once the banner is on screen: nothing may write over it again */
+static bool bringup_freeze;
 
 static void bringup_txt_glyph(u32 *fb, int px, int py, unsigned char ch)
 {
@@ -390,6 +404,8 @@ static void bringup_txt_putc(char c)
 
 	if (!base)
 		return;
+	if (bringup_freeze)	/* banner owns the panel from here on */
+		return;
 
 	if (c == '\r') {
 		bringup_txt_col = 0;
@@ -414,20 +430,48 @@ static void bringup_txt_putc(char c)
 	for (f = 0; f < BRINGUP_FRAMES; f++)
 		bringup_txt_glyph(base + (f * BRINGUP_FRAME) / 4,
 				  bringup_txt_col * BRINGUP_TXT_W,
-				  bringup_txt_row * BRINGUP_TXT_H, c);
+				  BRINGUP_BAR_H + bringup_txt_row * BRINGUP_TXT_H, c);
 
 	bringup_txt_col++;
 }
 
 static void bringup_txt_lazy_init(void);
+static void bringup_log_add(const char *str, unsigned int count);
+
+/*
+ * Only our own tagged lines are painted. Everything else - the whole kernel
+ * log, module errors, oops text - still goes to the ring buffer as usual, it
+ * just never touches the panel, so the screen holds one readable channel.
+ */
+static char bringup_line[256];
+static int bringup_line_len;
 
 static void bringup_con_write(struct console *co, const char *s, unsigned int count)
 {
 	unsigned int i;
 
 	bringup_txt_lazy_init();
-	for (i = 0; i < count; i++)
-		bringup_txt_putc(s[i]);
+	for (i = 0; i < count; i++) {
+		char c = s[i];
+
+		if (c == '\n') {
+			bringup_line[bringup_line_len] = 0;
+			bringup_line_len = 0;
+			if (strstr(bringup_line, "skyinit:")) {
+				const char *p = bringup_line;
+
+				/* drop the "<6>" syslog priority prefix */
+				if (p[0] == '<' && p[1] >= '0' && p[1] <= '9' && p[2] == '>')
+					p += 3;
+				while (*p)
+					bringup_txt_putc(*p++);
+				bringup_txt_putc('\n');
+			}
+			continue;
+		}
+		if (bringup_line_len < (int)sizeof(bringup_line) - 1)
+			bringup_line[bringup_line_len++] = c;
+	}
 }
 
 static struct console bringup_con = {
@@ -456,7 +500,7 @@ static void bringup_txt_lazy_init(void)
 		return;
 
 	bringup_txt_cols = BRINGUP_FB_W / BRINGUP_TXT_W;
-	bringup_txt_rows = BRINGUP_FB_H / BRINGUP_TXT_H;
+	bringup_txt_rows = (BRINGUP_FB_H - BRINGUP_BAR_H) / BRINGUP_TXT_H;
 
 	for (f = 0; f < BRINGUP_FRAMES; f++)
 		memset32(bringup_txt_fb + (f * BRINGUP_FRAME) / 4, BRINGUP_TXT_BG,
@@ -469,11 +513,196 @@ static void bringup_txt_lazy_init(void)
  * per-console level filtering, and that is exactly what silently ate every
  * message so far. This cannot be filtered.
  */
+/*
+ * Paint stage cell @idx. Idempotent and permanent: a cell is written once
+ * when its stage is reached, so the strip width is the furthest stage the
+ * boot ever got, with no text to read and nothing that can scroll away.
+ */
+void bringup_stage(int idx, u32 color)
+{
+	int f, y, x, x0, y0 = 0, h = BRINGUP_CELL_H;
+
+	return;		/* colour diagnostics retired: one text channel only */
+
+	bringup_txt_lazy_init();
+	if (!bringup_txt_fb || idx < 0 || idx > 23)
+		return;
+	if (idx >= 16) {		/* second row: 16 restart, 17 heartbeat, 18 poweroff, 19 halt */
+		x0 = (idx - 16) * (BRINGUP_CELL + BRINGUP_CELL_GAP);
+		y0 = BRINGUP_BEAT_Y;
+	} else {
+		x0 = idx * (BRINGUP_CELL + BRINGUP_CELL_GAP);
+	}
+	if (x0 + BRINGUP_CELL > BRINGUP_FB_W || y0 + h > BRINGUP_BAR_H)
+		return;
+	for (f = 0; f < BRINGUP_FRAMES; f++) {
+		u32 *fr = bringup_txt_fb + (f * BRINGUP_FRAME) / 4;
+
+		for (y = 0; y < h; y++)
+			for (x = 0; x < BRINGUP_CELL; x++)
+				fr[(y0 + y) * BRINGUP_FB_W + x0 + x] = color;
+	}
+	mb();
+}
+
+/*
+ * Seconds counter: row-2 slots 1..4 are the binary digits of @sec
+ * (8,4,2,1), white = 1. The pattern left on the panel after the guest dies
+ * is the second it died in, so 5 vs 11 vs 12 is readable from one photo.
+ */
+void bringup_tick(unsigned int sec)
+{
+	int i;
+
+	for (i = 0; i < 8; i++)
+		/* bit=1 white, bit=0 dark grey: both are visible on a black row,
+		 * so "painted 0" can never be mistaken for "never painted" */
+		bringup_stage(16 + i, (sec & (1u << i)) ? 0x00ffffff : 0x00505050);
+}
+
+/* same rule as the console path: only our tagged lines reach the panel */
 void bringup_print(const char *s)
 {
 	bringup_txt_lazy_init();
+	if (!strstr(s, "skyinit:"))
+		return;
 	while (*s)
 		bringup_txt_putc(*s++);
+}
+
+/*
+ * Big-font banner + a delayed snapshot of the kernel log.
+ *
+ * The panel cannot be read while printk scrolls, and the guest dies before a
+ * human can catch it. So: keep the last N bytes of console output in a ring,
+ * and once (2.5 s in) wipe the panel, print that tail in large glyphs, then
+ * freeze so nothing can overwrite it.
+ */
+static int bringup_big = 8;
+static int bringup_big_x = 24, bringup_big_y = 200;
+
+#define BRINGUP_LOG_SZ 8192
+static char bringup_log[BRINGUP_LOG_SZ];
+static int bringup_log_pos;
+
+static void bringup_big_glyph(u32 *fb, int px, int py, unsigned char ch)
+{
+    const unsigned char *g = (const unsigned char *)font_vga_8x16.data +
+                             (unsigned int)ch * 16;
+    int x, y, sx, sy;
+
+    for (y = 0; y < 16; y++)
+        for (x = 0; x < 8; x++) {
+            u32 c = (g[y] & (0x80 >> x)) ? 0x00ffffff : 0x00000000;
+
+            for (sy = 0; sy < bringup_big; sy++) {
+                u32 *line = fb + (py + y * bringup_big + sy) * BRINGUP_FB_W +
+                            px + x * bringup_big;
+
+                for (sx = 0; sx < bringup_big; sx++)
+                    line[sx] = c;
+            }
+        }
+}
+
+static void bringup_big_char(char c)
+{
+    int f;
+
+    if (c == '\n') {
+        bringup_big_x = 24;
+        bringup_big_y += 18 * bringup_big;
+        return;
+    }
+    if (c < ' ' || c > '~')
+        c = ' ';
+    if (bringup_big_x + 8 * bringup_big > BRINGUP_FB_W) {
+        bringup_big_x = 24;
+        bringup_big_y += 18 * bringup_big;
+    }
+    if (bringup_big_y + 16 * bringup_big > BRINGUP_FB_H)
+        return;
+    for (f = 0; f < BRINGUP_FRAMES; f++)
+        bringup_big_glyph(bringup_txt_fb + (f * BRINGUP_FRAME) / 4,
+                          bringup_big_x, bringup_big_y, c);
+    bringup_big_x += 8 * bringup_big;
+}
+
+void bringup_banner(const char *str)
+{
+    bringup_txt_lazy_init();
+    if (!bringup_txt_fb)
+        return;
+    while (*str)
+        bringup_big_char(*str++);
+    mb();
+}
+
+void bringup_clear(void)
+{
+    int f;
+
+    bringup_txt_lazy_init();
+    if (!bringup_txt_fb)
+        return;
+    bringup_freeze = false;
+    for (f = 0; f < BRINGUP_FRAMES; f++)
+        memset32(bringup_txt_fb + (f * BRINGUP_FRAME) / 4, BRINGUP_TXT_BG,
+                 BRINGUP_FRAME / 4);
+    bringup_txt_col = 0;
+    bringup_txt_row = 0;
+    bringup_big_x = 24;
+    bringup_big_y = 200;
+    mb();
+}
+
+void bringup_freeze_set(int on)
+{
+    bringup_freeze = on != 0;
+}
+
+static void bringup_log_add(const char *str, unsigned int count)
+{
+    unsigned int i;
+
+    for (i = 0; i < count; i++) {
+        bringup_log[bringup_log_pos % BRINGUP_LOG_SZ] = str[i];
+        bringup_log_pos++;
+    }
+}
+
+void bringup_dump_now(void)
+{
+    int i, start_pos;
+
+    bringup_clear();
+    bringup_big = 3;
+    bringup_big_x = 8;
+    bringup_big_y = 8;
+    start_pos = bringup_log_pos > BRINGUP_LOG_SZ ?
+                bringup_log_pos - BRINGUP_LOG_SZ : 0;
+    for (i = 0; i < BRINGUP_LOG_SZ; i++) {
+        char c = bringup_log[(start_pos + i) % BRINGUP_LOG_SZ];
+
+        if (!c)
+            continue;
+        bringup_big_char(c);
+    }
+    mb();
+    bringup_freeze_set(1);
+}
+
+static void bringup_snapshot(struct work_struct *w)
+{
+    bringup_dump_now();
+}
+
+static DECLARE_DELAYED_WORK(bringup_dump_work, bringup_snapshot);
+
+/* callable from a workqueue (K1 onwards) and from panic, which cannot sleep */
+void bringup_schedule_snapshot(void)
+{
+    schedule_delayed_work(&bringup_dump_work, msecs_to_jiffies(2000));
 }
 
 static int __init bringup_con_setup(void)
@@ -647,3 +876,38 @@ static int __init check_mmu_enabled_at_boot(void)
 	return 0;
 }
 device_initcall_sync(check_mmu_enabled_at_boot);
+
+#ifdef CONFIG_ARM64_BRINGUP_LADDER
+#include <linux/proc_fs.h>
+#include <linux/uaccess.h>
+
+/*
+ * Userspace writes here and the bytes go straight into the panel paint
+ * routine. No printk, no console driver, no loglevel - the same call the
+ * boot markers use, which is the one thing we know reaches the screen.
+ */
+static ssize_t skyprint_write(struct file *f, const char __user *ubuf,
+			      size_t n, loff_t *off)
+{
+	char b[200];
+
+	if (n > sizeof(b) - 1)
+		n = sizeof(b) - 1;
+	if (copy_from_user(b, ubuf, n))
+		return -EFAULT;
+	b[n] = 0;
+	bringup_print(b);
+	return n;
+}
+
+static const struct proc_ops skyprint_fops = {
+	.proc_write = skyprint_write,
+};
+
+static int __init skyprint_init(void)
+{
+	proc_create("skyprint", 0200, NULL, &skyprint_fops);
+	return 0;
+}
+late_initcall(skyprint_init);
+#endif

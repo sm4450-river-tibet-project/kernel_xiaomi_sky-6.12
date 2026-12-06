@@ -284,6 +284,17 @@ static void panic_other_cpus_shutdown(bool crash_kexec)
  *
  *	This function never returns.
  */
+#if defined(CONFIG_ARM64) && defined(CONFIG_ARM64_BRINGUP_LADDER)
+extern void bringup_print(const char *s);
+extern void bringup_stage(int idx, u32 color);
+extern void bringup_dump_now(void);
+/* big red block: a panic halts the kernel (panic_timeout=-1), so the dump
+ * stays on the panel and can be photographed at leisure */
+#define BRINGUP_PANIC_MARK()	do { } while (0)
+#else
+#define BRINGUP_PANIC_MARK()	do { } while (0)
+#endif
+
 void panic(const char *fmt, ...)
 {
 	static char buf[1024];
@@ -311,6 +322,7 @@ void panic(const char *fmt, ...)
 	 */
 	local_irq_disable();
 	preempt_disable_notrace();
+	BRINGUP_PANIC_MARK();
 
 	/*
 	 * It's possible to come here directly from a panic-assertion and
